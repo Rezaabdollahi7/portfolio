@@ -1,16 +1,20 @@
 import { useEffect } from "react";
 import { projects } from "#constants";
 import useWindowStore from "#store/window";
-import { openProject, openWindow } from "../lib/actions";
+import { openPost, openProject, openWindow } from "../lib/actions";
+import { getPostMeta } from "../lib/blog";
 
-// #/projects, #/projects/<slug>, #/about, #/notes/<id>, #/resume, #/contact
-const openFromHash = (hash) => {
+// #/projects, #/projects/<slug>, #/blog, #/blog/<slug>, #/about, #/notes/<id>,
+// #/resume, #/contact. Also used by links inside blog posts.
+export const openFromHash = (hash) => {
   const [section, id] = hash.replace(/^#\/?/, "").split("/");
   switch (section) {
     case "projects": {
       const project = projects.find((p) => p.slug === id || p.id === id);
       return project ? openProject(project.id) : openWindow("safari", { home: Date.now() });
     }
+    case "blog":
+      return id && getPostMeta(id) ? openPost(id) : openWindow("blog", { home: Date.now() });
     case "about":
       return openWindow("notes", { noteId: "about" });
     case "notes":
@@ -31,13 +35,13 @@ export const useDeepLink = () => {
     // (Safari's URL, back navigation) and must not reopen anything.
     if (window.location.hash) openFromHash(window.location.hash);
 
-    // Closing Safari clears its #/projects URL.
+    // Closing Safari or the Blog clears its #/projects or #/blog URL.
     const unsub = useWindowStore.subscribe((state, prev) => {
-      if (
-        prev.windows.safari.isOpen &&
-        !state.windows.safari.isOpen &&
-        window.location.hash.startsWith("#/projects")
-      ) {
+      const closed = (key, prefix) =>
+        prev.windows[key].isOpen &&
+        !state.windows[key].isOpen &&
+        window.location.hash.startsWith(prefix);
+      if (closed("safari", "#/projects") || closed("blog", "#/blog")) {
         window.history.replaceState(
           window.history.state,
           "",

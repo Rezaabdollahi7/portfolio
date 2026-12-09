@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   Mail,
   Moon,
+  Newspaper,
   Search,
 } from "lucide-react";
 import { apps, notes as notesEn, notesFa } from "#constants";
@@ -18,8 +19,9 @@ import useUiStore from "#store/ui";
 import useSettingsStore from "#store/settings";
 import { useIsMobile } from "../hooks/useMediaQuery";
 import { useBackLayer } from "../hooks/useBackLayer";
-import { copyEmail, openApp, openProject, openWindow } from "../lib/actions";
-import { toggleLocale, useLocale, useT } from "../i18n";
+import { copyEmail, openApp, openPost, openProject, openWindow } from "../lib/actions";
+import { blogSearchTerms, localizedPosts } from "../lib/blog";
+import { formatDate, toggleLocale, useLocale, useT } from "../i18n";
 import { ui as strings } from "../i18n/ui";
 import { getContent, projectSearchTerms } from "../i18n/content";
 
@@ -67,6 +69,17 @@ const buildIndex = (locale, t) => {
       glyph: FileText,
       terms: [notesEn, notesFa].map((list) => list.find((x) => x.id === n.id)?.title).join(" ") + " about notes",
       run: () => openWindow("notes", { noteId: n.id }),
+    })),
+    ...localizedPosts(locale).map((post) => ({
+      id: `post-${post.slug}`,
+      group: t("spotlight.blog"),
+      title: post.title,
+      subtitle: t("spotlight.post", {
+        date: formatDate(new Date(`${post.date}T00:00:00Z`), { year: "numeric", month: "short", timeZone: "UTC" }, locale),
+      }),
+      glyph: Newspaper,
+      terms: `${blogSearchTerms(post.slug)} blog post article وبلاگ نوشته`,
+      run: () => openPost(post.slug),
     })),
     {
       id: "act-message",
@@ -145,7 +158,7 @@ const buildIndex = (locale, t) => {
   ].map((r) => ({ ...r, terms: normalize(`${r.title} ${r.terms}`) }));
 };
 
-const SUGGESTED = ["project-dofixo", "project-finora", "app-notes", "app-resume", "act-message"];
+const SUGGESTED = ["project-dofixo", "project-finora", "app-blog", "app-notes", "app-resume", "act-message"];
 
 // Mounted only while open, so every open starts with a clean query.
 const SpotlightPanel = () => {

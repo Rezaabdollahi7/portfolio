@@ -32,6 +32,7 @@ with the Jalali calendar, at [`/fa/`](https://srezadev.ir/fa/).
 | App | What it does |
 | --- | --- |
 | **Projects** (Safari) | Case studies for each project with tabs, back/forward history, filters, screenshots and a lightbox. Pages are deep-linkable: `srezadev.ir/#/projects/dofixo` |
+| **Blog** | Posts written in Markdown, in English, Persian or both, with tag filters, sharing and a link to each post's own page. Deep-linkable: `srezadev.ir/#/blog/hello-blog` |
 | **Notes** | The "about me", what I'm building, my stack and the site roadmap, in an Apple Notes layout with search |
 | **Terminal** | A zsh-like shell over a virtual filesystem built from the site's data: `ls -la`, `cd dofixo`, `cat README.md`, `tree`, `find`, `grep -rn`, `open .`, pipes, `&&`, `>` redirects, globs, Tab completion, history and `neofetch` |
 | **Finder** | Every project as a folder with its write-up, links and screenshots. An old university experiment lives in the Trash |
@@ -70,6 +71,7 @@ activity** (the contribution graph and my latest commits).
 | Project | What it is |
 | --- | --- |
 | [Dofixo](https://dofixo.ir) | Multi-tenant SaaS for repair workshops: React 19, Node.js, PostgreSQL with row-level security, Prisma |
+| [YouTube Learner](https://github.com/Rezaabdollahi7/Youtube-Learner) | Learn from English YouTube videos in Persian: summary, chapters, vocabulary, transcript and a chat tutor. Next.js 16, PostgreSQL, Prisma |
 | [Finora](https://github.com/Rezaabdollahi7/Finora) | Self-hosted, Persian-first household finance manager: Next.js, Prisma, PostgreSQL, Three.js |
 | [Secure Assessment Dashboard](https://github.com/Rezaabdollahi7/Multi-Tenant-Assessment) | Multi-tenant, role-based security findings tracker: NestJS, PostgreSQL, Redis, Next.js 16 |
 | [NextApps](https://nextapps.ir) | The digital product studio I founded: Next.js, TypeScript |
@@ -103,6 +105,14 @@ activity** (the contribution graph and my latest commits).
   entry while anything is open, so the browser or system back gesture closes
   the top layer (image viewer, Spotlight, an in-app page, then the app) instead
   of leaving the site. With nothing open, back leaves as usual.
+- **Blog.** Posts are Markdown files in `blog/posts/` (`<slug>.en.md`,
+  `<slug>.fa.md`, or both for one post in two languages). A Vite plugin
+  (`plugins/blog.js`) renders them at build time into the Blog app, the
+  Terminal (`~/blog`) and Spotlight, and also writes real pages for search
+  engines and sharing: `/blog/`, `/blog/<slug>/`, the same under `/fa/`, an
+  RSS feed per language and the blog URLs in `sitemap.xml`. Drafts
+  (`draft: true`) show up in `pnpm dev` only. How to write and publish a post:
+  [`blog/README.md`](blog/README.md).
 - **One content source.** `src/constants/` holds the profile, projects, notes,
   Finder tree and editor files. Everything else reads from there.
 - **Responsive by container.** Windows use container queries, so layouts adapt to
@@ -120,6 +130,10 @@ activity** (the contribution graph and my latest commits).
 ## Project structure
 
 ```
+blog/
+├── README.md               # how to write and publish a post
+└── posts/                  # <slug>.en.md / <slug>.fa.md
+plugins/blog.js             # Markdown → Blog app, static pages, RSS, sitemap
 src/
 ├── App.jsx                 # Desktop or phone shell + windows
 ├── i18n/                   # strings, locale store, Persian content merge
@@ -147,6 +161,13 @@ pnpm dev        # http://localhost:5173
 pnpm build && pnpm preview
 pnpm lint
 ```
+
+### Writing a blog post
+
+Copy `blog/posts/_template.md` to `blog/posts/<slug>.fa.md` (or `.en.md`), fill
+in the title, date and summary, and write in Markdown. `pnpm dev` previews it
+at `/#/blog/<slug>` and `/fa/blog/<slug>/`; remove `draft: true`, commit and
+deploy to publish. Full guide (in Persian): [`blog/README.md`](blog/README.md).
 
 ### Contact form
 

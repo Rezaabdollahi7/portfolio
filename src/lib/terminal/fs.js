@@ -12,6 +12,8 @@ import {
   socials,
   trashedProjects,
 } from "#constants";
+import { posts } from "virtual:blog";
+import { content } from "virtual:blog/content";
 
 export const HOME = "/home/reza";
 export const USER = "reza";
@@ -102,6 +104,23 @@ const projectDir = (p) =>
     { project: p.id, finder: p.id, source: p.links.find((l) => l.kind === "source")?.href },
   );
 
+// ~/blog/<slug>.<lang>.md: the post's Markdown source, as it's written.
+const blogDir = () =>
+  dir(
+    Object.fromEntries(
+      posts.flatMap((p) =>
+        Object.values(p.versions).map((v) => [
+          `${p.slug}.${v.lang}.md`,
+          file(
+            [`# ${v.title}`, `${v.date} · ${v.minutes} min`, "", v.summary, "", content[p.slug]?.[v.lang]?.markdown ?? ""].join("\n"),
+            { post: p.slug, mtime: new Date(`${v.date}T09:00:00`) },
+          ),
+        ]),
+      ),
+    ),
+    { app: "blog" },
+  );
+
 const about = [
   `# ${profile.name}`,
   `${profile.role} · ${profile.location}`,
@@ -185,6 +204,7 @@ export const buildFs = (commandNames = []) =>
             },
             { finder: "work" },
           ),
+          blog: blogDir(),
           notes: dir(
             Object.fromEntries(
               notes.map((n) => [`${slug(n.title)}.md`, file(noteToMarkdown(n), { note: n.id })]),
