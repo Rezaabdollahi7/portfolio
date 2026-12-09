@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Lock } from "lucide-react";
 import { useContent } from "../../i18n/content";
-import { localizeDigits, useT } from "../../i18n";
+import { localizeDigits, useLocale, useT } from "../../i18n";
 import Lightbox from "../Lightbox";
 
 const ProjectDetail = ({ project, onBack, onOpen }) => {
   const t = useT();
+  const locale = useLocale();
   const { projects } = useContent();
   const [lightbox, setLightbox] = useState(null);
   const index = projects.findIndex((p) => p.id === project.id);
@@ -56,6 +57,15 @@ const ProjectDetail = ({ project, onBack, onOpen }) => {
               <ArrowUpRight aria-hidden="true" className="rtl-flip" />
             </a>
           ))}
+          <a
+            className="btn btn-secondary"
+            href={`${locale === "fa" ? "/fa" : ""}/projects/${project.slug}/`}
+            target="_blank"
+            rel="noopener"
+          >
+            {t("projects.openPage")}
+            <ArrowUpRight aria-hidden="true" className="rtl-flip" />
+          </a>
           {project.privateSource && (
             <span className="private-note">
               <Lock aria-hidden="true" /> {t("projects.private")}

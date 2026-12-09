@@ -100,14 +100,9 @@ const Welcome = () => {
         )}
       </p>
       <h1 id="welcome-title" ref={titleRef} className="welcome-title">
-        {split ? (
-          <>
-            <span className="sr-only">{title}</span>
-            {renderText(title, "", 400)}
-          </>
-        ) : (
-          title
-        )}
+        {/* Read by search engines and screen readers: the name, not just "portfolio". */}
+        <span className="sr-only">{t("welcome.heading", { name: profile.name })} · </span>
+        {split ? renderText(title, "", 400) : <span aria-hidden="true">{title}</span>}
       </h1>
       <p className="welcome-role">
         {profile.role} · {profile.location}
