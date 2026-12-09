@@ -133,6 +133,7 @@ const MobileHome = () => {
       </header>
 
       <main ref={homeRef} className="ios-home" aria-label={t("mobile.home")}>
+        <h1 className="sr-only">{t("welcome.heading", { name: profile.name })}</h1>
         <div className="ios-widgets">
           <button
             type="button"

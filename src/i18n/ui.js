@@ -78,6 +78,7 @@ export const ui = {
 
     "welcome.sub": "Hey, I'm {name}! Welcome to my",
     "welcome.title": "portfolio",
+    "welcome.heading": "{name} · Full-stack software engineer",
 
     "calendar.label": "Calendar",
     "calendar.prev": "Previous month",
@@ -184,6 +185,7 @@ export const ui = {
     "blog.allPosts": "All posts",
     "blog.share": "Copy link",
     "blog.openPage": "Open as a page",
+    "projects.openPage": "Open as a page",
     "blog.allAsPage": "Open the blog as a page",
     "blog.next": "Next post",
 
@@ -417,6 +419,7 @@ export const ui = {
 
     "welcome.sub": "سلام، من {name} هستم! خوش آمدید به",
     "welcome.title": "پورتفولیوی من",
+    "welcome.heading": "{name} · مهندس نرم‌افزار فول‌استک",
 
     "calendar.label": "تقویم",
     "calendar.prev": "ماه قبل",
@@ -523,6 +526,7 @@ export const ui = {
     "blog.allPosts": "همه نوشته‌ها",
     "blog.share": "کپی لینک",
     "blog.openPage": "باز کردن به‌صورت صفحه",
+    "projects.openPage": "باز کردن به‌صورت صفحه",
     "blog.allAsPage": "باز کردن وبلاگ به‌صورت صفحه",
     "blog.next": "نوشته بعدی",
 

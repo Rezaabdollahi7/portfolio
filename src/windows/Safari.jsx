@@ -102,7 +102,8 @@ const Safari = ({ data, openCount }) => {
   };
 
   const share = async () => {
-    const url = `https://${HOST}${locale === "fa" ? "/fa/" : "/"}#${pagePath(page)}`;
+    // The crawlable page: it has its own preview card and opens the desktop.
+    const url = `https://${HOST}${locale === "fa" ? "/fa" : ""}${pagePath(page)}/`;
     try {
       if (isMobile && navigator.share) {
         await navigator.share({ title: pageTitle(page), url });

@@ -106,13 +106,20 @@ activity** (the contribution graph and my latest commits).
   the top layer (image viewer, Spotlight, an in-app page, then the app) instead
   of leaving the site. With nothing open, back leaves as usual.
 - **Blog.** Posts are Markdown files in `blog/posts/` (`<slug>.en.md`,
-  `<slug>.fa.md`, or both for one post in two languages). A Vite plugin
-  (`plugins/blog.js`) renders them at build time into the Blog app, the
-  Terminal (`~/blog`) and Spotlight, and also writes real pages for search
-  engines and sharing: `/blog/`, `/blog/<slug>/`, the same under `/fa/`, an
-  RSS feed per language and the blog URLs in `sitemap.xml`. Drafts
-  (`draft: true`) show up in `pnpm dev` only. How to write and publish a post:
-  [`blog/README.md`](blog/README.md).
+  `<slug>.fa.md`, or both for one post in two languages). They are rendered at
+  build time into the Blog app, the Terminal (`~/blog`) and Spotlight, and into
+  real pages: `/blog/`, `/blog/<slug>/`, the same under `/fa/`, and an RSS feed
+  per language. Drafts (`draft: true`) show up in `pnpm dev` only. How to write
+  and publish a post: [`blog/README.md`](blog/README.md).
+- **SEO.** The desktop's `#/` routes can't be indexed, so `plugins/site.js`
+  also writes plain, fast HTML pages from the same data: `/about/`,
+  `/projects/` and `/projects/<slug>/` in English and under `/fa/`, each with
+  its own title, description, preview card, hreflang alternates and schema.org
+  data (Person, ProfilePage, project and breadcrumbs). It generates
+  `sitemap.xml` (every page, its language alternates and images) and the
+  Person/WebSite JSON-LD in both `index.html` files, so none of it is
+  maintained by hand. Every page links back into the desktop, and the
+  desktop's Share button and "Open as a page" link point to these pages.
 - **One content source.** `src/constants/` holds the profile, projects, notes,
   Finder tree and editor files. Everything else reads from there.
 - **Responsive by container.** Windows use container queries, so layouts adapt to
@@ -133,7 +140,9 @@ activity** (the contribution graph and my latest commits).
 blog/
 ├── README.md               # how to write and publish a post
 └── posts/                  # <slug>.en.md / <slug>.fa.md
-plugins/blog.js             # Markdown → Blog app, static pages, RSS, sitemap
+plugins/
+├── site.js                 # Vite plugin: blog modules, static pages, sitemap, JSON-LD
+└── lib/                    # html.js (page shell, schema.org), blog.js, pages.js
 src/
 ├── App.jsx                 # Desktop or phone shell + windows
 ├── i18n/                   # strings, locale store, Persian content merge
