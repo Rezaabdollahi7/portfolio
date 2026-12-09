@@ -595,6 +595,7 @@ export const COMMANDS = {
         if (node.image) io.openWindow("imgfile", { name, imageUrl: node.image });
         else if (node.app) io.openWindow(node.app);
         else if (node.note) io.openWindow("notes", { noteId: node.note });
+        else if (node.post) io.openWindow("blog", { slug: node.post, nonce: Date.now() });
         else if (node.exe) return fail(`open: ${name} is a command. Type ${name} to run it.`);
         else
           io.openWindow("txtfile", {

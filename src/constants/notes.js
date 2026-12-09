@@ -10,7 +10,7 @@ export const notes = [
     title: "about me",
     emoji: "👋",
     pinned: true,
-    date: "Oct 2026",
+    date: "Dec 2026",
     blocks: [
       { type: "h1", text: `hey, I'm ${profile.firstName}` },
       {
@@ -34,7 +34,9 @@ export const notes = [
           "Founded and run [NextApps](app:safari/nextapps), a small digital product studio.",
           "Running [Dofixo](app:safari/dofixo), a multi-tenant SaaS for repair workshops.",
           "Building [Finora](app:safari/finora), an open-source, self-hosted finance manager.",
+          "Built [YouTube Learner](app:safari/youtube-learner), a Persian-first tool for learning from English YouTube videos with AI.",
           "Shipped a [secure multi-tenant assessment dashboard](app:safari/assessment) with NestJS and Next.js.",
+          "Writing about what I build on the [blog](app:blog).",
         ],
       },
       { type: "p", text: profile.motto },
@@ -58,7 +60,7 @@ export const notes = [
     title: "what I'm building",
     emoji: "🛠️",
     pinned: true,
-    date: "Oct 2026",
+    date: "Dec 2026",
     blocks: [
       { type: "h1", text: "what I'm building" },
       {
@@ -74,6 +76,11 @@ export const notes = [
       {
         type: "p",
         text: "A household finance manager you host yourself with one docker compose up. Balances come from transactions, never typed in. [Case study](app:safari/finora) · [Source](https://github.com/Rezaabdollahi7/Finora)",
+      },
+      { type: "h2", text: "YouTube Learner" },
+      {
+        type: "p",
+        text: "Paste an English YouTube link and get a Persian study workspace: summary, chapters, vocabulary, the transcript and a chat tutor that cites timestamps. [Case study](app:safari/youtube-learner) · [Source](https://github.com/Rezaabdollahi7/Youtube-Learner)",
       },
       { type: "h2", text: "everything else" },
       {
@@ -114,7 +121,7 @@ export const notes = [
     id: "roadmap",
     title: "portfolio roadmap",
     emoji: "🗺️",
-    date: "Oct 2026",
+    date: "Dec 2026",
     blocks: [
       { type: "h1", text: "portfolio roadmap" },
       {
@@ -128,7 +135,7 @@ export const notes = [
           { text: "Persian (RTL) version of this site", done: true },
           { text: "Contact form, live GitHub activity", done: true },
           { text: "Mission Control, window tiling and shortcuts", done: true },
-          { text: "Personal dev blog", done: false },
+          { text: "Personal dev blog", done: true },
           { text: "More color themes", done: false },
         ],
       },
@@ -144,7 +151,7 @@ export const notesFa = [
     title: "درباره من",
     emoji: "👋",
     pinned: true,
-    date: "مهر ۱۴۰۵",
+    date: "آذر ۱۴۰۵",
     blocks: [
       { type: "h1", text: `سلام، من ${profileFa.firstName} هستم` },
       {
@@ -168,7 +175,9 @@ export const notesFa = [
           "بنیان‌گذار [NextApps](app:safari/nextapps) هستم؛ یک استودیوی کوچک توسعه محصولات دیجیتال.",
           "[دوفیکسو](app:safari/dofixo) را اداره می‌کنم؛ یک SaaS چندمستاجره برای تعمیرگاه‌ها.",
           "[Finora](app:safari/finora) را می‌سازم؛ برنامه متن‌باز مدیریت مالی که روی سرور خودتان اجرا می‌شود.",
+          "[یوتیوب‌لرنر](app:safari/youtube-learner) را ساختم؛ ابزاری فارسی‌محور برای یادگیری از ویدیوهای انگلیسی یوتیوب با کمک هوش مصنوعی.",
           "یک [داشبورد ارزیابی امنیتی چندمستاجره](app:safari/assessment) با NestJS و Next.js ساختم.",
+          "درباره چیزهایی که می‌سازم در [وبلاگ](app:blog) می‌نویسم.",
         ],
       },
       { type: "p", text: profileFa.motto },
@@ -192,7 +201,7 @@ export const notesFa = [
     title: "چه می‌سازم",
     emoji: "🛠️",
     pinned: true,
-    date: "مهر ۱۴۰۵",
+    date: "آذر ۱۴۰۵",
     blocks: [
       { type: "h1", text: "چه می‌سازم" },
       {
@@ -208,6 +217,11 @@ export const notesFa = [
       {
         type: "p",
         text: "برنامه مدیریت مالی خانواده که با یک docker compose up روی سرور خودتان بالا می‌آید. موجودی‌ها از روی تراکنش‌ها محاسبه می‌شوند، نه دستی. [مطالعه موردی](app:safari/finora) · [سورس کد](https://github.com/Rezaabdollahi7/Finora)",
+      },
+      { type: "h2", text: "یوتیوب‌لرنر" },
+      {
+        type: "p",
+        text: "لینک یک ویدیوی انگلیسی یوتیوب را بدهید و یک فضای مطالعه فارسی بگیرید: خلاصه، فصل‌ها، واژه‌ها، متن کامل و دستیاری که با زمان دقیق جواب می‌دهد. [مطالعه موردی](app:safari/youtube-learner) · [سورس کد](https://github.com/Rezaabdollahi7/Youtube-Learner)",
       },
       { type: "h2", text: "بقیه کارها" },
       {
@@ -248,7 +262,7 @@ export const notesFa = [
     id: "roadmap",
     title: "نقشه راه پورتفولیو",
     emoji: "🗺️",
-    date: "مهر ۱۴۰۵",
+    date: "آذر ۱۴۰۵",
     blocks: [
       { type: "h1", text: "نقشه راه پورتفولیو" },
       {
@@ -262,7 +276,7 @@ export const notesFa = [
           { text: "نسخه فارسی (راست‌به‌چپ) این سایت", done: true },
           { text: "فرم تماس و فعالیت زنده گیت‌هاب", done: true },
           { text: "Mission Control، چیدمان پنجره‌ها و میان‌برها", done: true },
-          { text: "وبلاگ شخصی", done: false },
+          { text: "وبلاگ شخصی", done: true },
           { text: "پوسته‌های رنگی بیشتر", done: false },
         ],
       },

@@ -30,12 +30,15 @@ export const openApp = (appId) => {
 export const openProject = (projectId) =>
   openWindow("safari", { projectId, nonce: Date.now() });
 
+export const openPost = (slug) => openWindow("blog", { slug, nonce: Date.now() });
+
 // Handles "app:safari/dofixo", "app:notes/stack", "app:finder/trash", etc.
 export const openInternalLink = (href) => {
   const [windowKey, id] = href.replace(/^app:/, "").split("/");
   if (windowKey === "safari") {
     return id ? openProject(id) : openWindow("safari", { home: Date.now() });
   }
+  if (windowKey === "blog") return id ? openPost(id) : openWindow("blog", { home: Date.now() });
   if (windowKey === "notes") return openWindow("notes", id ? { noteId: id } : undefined);
   if (windowKey === "finder") return openWindow("finder", { location: id || "work" });
   return openWindow(windowKey);
