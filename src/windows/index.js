@@ -8,6 +8,7 @@ export const loaders = {
   safari: () => import("./Safari"),
   notes: () => import("./Notes"),
   blog: () => import("./Blog"),
+  music: () => import("./Music"),
   photos: () => import("./Photos"),
   terminal: () => import("./Terminal"),
   vscode: () => import("./Vscode"),
