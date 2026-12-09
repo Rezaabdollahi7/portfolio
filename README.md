@@ -33,6 +33,7 @@ with the Jalali calendar, at [`/fa/`](https://srezadev.ir/fa/).
 | --- | --- |
 | **Projects** (Safari) | Case studies for each project with tabs, back/forward history, filters, screenshots and a lightbox. Pages are deep-linkable: `srezadev.ir/#/projects/dofixo` |
 | **Blog** | Posts written in Markdown, in English, Persian or both, with tag filters, sharing and a link to each post's own page. Deep-linkable: `srezadev.ir/#/blog/hello-blog` |
+| **Music** | A streaming-style player: home with quick picks, a playlist, Liked Songs (saved per visitor), search, shuffle, repeat, seeking, volume, a now-playing panel with the queue, a full-screen player on phones and lock-screen controls. It shares its state with the Control Center player. To add a song, put the MP3 in `public/music/`, its square cover in `public/images/music/`, and add it to `tracks` in `src/store/music.js`. Deep-linkable: `srezadev.ir/#/music` |
 | **Notes** | The "about me", what I'm building, my stack and the site roadmap, in an Apple Notes layout with search |
 | **Terminal** | A zsh-like shell over a virtual filesystem built from the site's data: `ls -la`, `cd dofixo`, `cat README.md`, `tree`, `find`, `grep -rn`, `open .`, pipes, `&&`, `>` redirects, globs, Tab completion, history and `neofetch` |
 | **Finder** | Every project as a folder with its write-up, links and screenshots. An old university experiment lives in the Trash |

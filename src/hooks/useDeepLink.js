@@ -5,7 +5,7 @@ import { openPost, openProject, openWindow } from "../lib/actions";
 import { getPostMeta } from "../lib/blog";
 
 // #/projects, #/projects/<slug>, #/blog, #/blog/<slug>, #/about, #/notes/<id>,
-// #/resume, #/contact. Also used by links inside blog posts.
+// #/resume, #/contact, #/music, #/music/liked. Also used by links inside blog posts.
 export const openFromHash = (hash) => {
   const [section, id] = hash.replace(/^#\/?/, "").split("/");
   switch (section) {
@@ -15,6 +15,8 @@ export const openFromHash = (hash) => {
     }
     case "blog":
       return id && getPostMeta(id) ? openPost(id) : openWindow("blog", { home: Date.now() });
+    case "music":
+      return openWindow("music", id ? { view: id, nonce: Date.now() } : undefined);
     case "about":
       return openWindow("notes", { noteId: "about" });
     case "notes":
