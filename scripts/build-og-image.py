@@ -51,7 +51,7 @@ def main():
     wd.line((0, bar_h, ww, bar_h), fill=(0, 0, 0, 28), width=1)
     for i, col in enumerate(((255, 95, 87, 255), (254, 188, 46, 255), (40, 200, 64, 255))):
         wd.ellipse((14 + i * 18, 12, 26 + i * 18, 24), fill=col)
-    wd.text((78, 10), "Dofixo · Live multi-tenant SaaS", font=lib_font(13, bold=True), fill=(58, 60, 68, 255))
+    wd.text((78, 10), "Dofixo · Live SaaS, 100+ users", font=lib_font(13, bold=True), fill=(58, 60, 68, 255))
 
     wmask = Image.new("L", (ww, wh), 0)
     ImageDraw.Draw(wmask).rounded_rectangle((0, 0, ww, wh), radius=18, fill=255)
@@ -103,7 +103,7 @@ def main():
     draw.line((ax + 7, ay - 5, ax + 12, ay, ax + 7, ay + 5), fill=(255, 255, 255, 255), width=3)
 
     draw.text((356, 441), "srezadev.ir", font=f_url, fill=(28, 30, 38, 255))
-    draw.text((96, 514), "Open to freelance and full-time full-stack roles", font=lib_font(15, bold=True), fill=(19, 115, 54, 255))
+    draw.text((96, 514), "Available now · freelance & remote full-stack roles", font=lib_font(15, bold=True), fill=(19, 115, 54, 255))
 
     canvas.convert("RGB").save(OUT, "PNG", optimize=True)
     print(f"[build-og-image] wrote {os.path.relpath(OUT, ROOT)} ({W}x{H})")

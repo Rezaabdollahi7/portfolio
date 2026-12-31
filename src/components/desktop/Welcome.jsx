@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { openWindow } from "../../lib/actions";
 import { prefersReducedMotion } from "../../lib/motion";
 import { useLocale, useT } from "../../i18n";
 import { useContent } from "../../i18n/content";
@@ -58,6 +60,7 @@ const Welcome = () => {
   const sub = t("welcome.sub", { name: profile.firstName });
   const title = t("welcome.title");
   const split = locale !== "fa";
+  const resumeHref = locale === "fa" ? profile.resumeFaUrl : profile.resumeUrl;
 
   useGSAP(() => {
     if (!prefersReducedMotion()) {
@@ -108,6 +111,33 @@ const Welcome = () => {
         {profile.role} · {profile.city}
       </p>
       <p className="welcome-subtitle-line">{profile.subtitle}</p>
+      <p className="welcome-proof-line">{profile.proof.dofixoSummary}</p>
+      <p className="welcome-status-line">
+        <span className="availability-dot" aria-hidden="true" />
+        {profile.availability}
+      </p>
+      <div className="welcome-ctas">
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => openWindow("safari", { home: Date.now() })}
+        >
+          {t("welcomeWin.viewProjects")}
+          <ArrowUpRight aria-hidden="true" className="rtl-flip" />
+        </button>
+        <a className="btn welcome-cta-secondary" href={resumeHref} download>
+          <Download aria-hidden="true" />
+          {t("welcomeWin.resumePdf")}
+        </a>
+        <button
+          type="button"
+          className="btn welcome-cta-secondary"
+          onClick={() => openWindow("contact")}
+        >
+          <Mail aria-hidden="true" />
+          {t("welcomeWin.contact")}
+        </button>
+      </div>
     </section>
   );
 };

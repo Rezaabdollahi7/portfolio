@@ -1455,7 +1455,53 @@ html[lang="fa"] {
   .welcome-subtitle-line {
     margin-top: 4px;
     font-size: 13px;
-    opacity: 0.86;
+    opacity: 0.9;
+  }
+
+  .welcome-proof-line {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.34);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    font-size: 12.5px;
+    font-weight: 550;
+    color: #fff;
+    backdrop-filter: blur(8px);
+    text-shadow: none;
+  }
+
+  .welcome-status-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 550;
+    color: #fff;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
+  }
+
+  .welcome-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    text-shadow: none;
+  }
+
+  .welcome-cta-secondary {
+    background: rgb(255 255 255 / 0.88);
+    color: #1d1d1f;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    backdrop-filter: blur(8px);
+
+    &:hover {
+      background: #fff;
+    }
   }
 
   .desktop-icons {
@@ -7303,6 +7349,16 @@ html[lang="fa"] {
     font-size: 12.5px;
     color: var(--text-2);
     line-height: 1.4;
+  }
+  .ios-hero-proof {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 9px;
+    margin-top: 2px;
   }
   .ios-hero-loc {
     font-size: 12px;

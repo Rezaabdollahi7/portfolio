@@ -153,6 +153,7 @@ const MobileHome = () => {
           <h1 className="ios-hero-name">{profile.name}</h1>
           <p className="ios-hero-role">{profile.role}</p>
           <p className="ios-hero-sub">{profile.subtitle}</p>
+          <p className="ios-hero-proof">{profile.proof.dofixoSummary}</p>
           <p className="ios-hero-loc">{profile.city} · {profile.timezoneLabel}</p>
           <div className="ios-hero-actions">
             <button

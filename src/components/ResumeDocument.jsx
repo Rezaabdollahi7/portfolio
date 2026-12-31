@@ -80,7 +80,7 @@ const ResumeDocument = () => {
           <div key={p.id} className="resume-item">
             <div className="resume-item-head">
               <h3>
-                {p.title} <span>· {p.kind}</span>
+                {p.title} <span>· {p.role ?? p.kind}</span>
                 {p.links[0] && (
                   <>
                     {" "}
@@ -92,7 +92,7 @@ const ResumeDocument = () => {
               </h3>
               <span className="resume-year">{p.timeline ?? p.year}</span>
             </div>
-            <p>{p.summary}</p>
+            <p>{p.id === "dofixo" ? profile.proof.dofixoSummary + ". " + p.summary : p.summary}</p>
             <ul>
               {p.highlights.slice(0, 2).map((point) => (
                 <li key={point.slice(0, 24)}>{point}</li>
@@ -119,6 +119,7 @@ const ResumeDocument = () => {
         <h2>Education</h2>
         <p>
           <strong>{profile.education}</strong>
+          {profile.graduationYear ? ` · ${profile.graduationYear}` : ""}
           <br />
           {profile.university}
         </p>
@@ -128,7 +129,7 @@ const ResumeDocument = () => {
         <h2>Languages</h2>
         <p>
           {languages
-            .map((l) => (l.level ? `${l.language} — ${l.level}` : l.language))
+            .map((l) => (l.level ? `${l.language} (${l.level})` : l.language))
             .join(" · ")}
         </p>
       </section>

@@ -179,7 +179,7 @@ const card = (p, lang, t) => `        <li class="card">
             <img src="${p.thumbnail}" alt="${escapeHtml(`${p.title}: ${p.tagline}`)}" width="1440" height="900" loading="lazy" decoding="async">
             <h3>${escapeHtml(p.title)}</h3>
             <p>${escapeHtml(p.tagline)}</p>
-            <p class="meta"><span>${escapeHtml(p.kind)}</span><span>${digits(p.timeline ?? p.year, lang)}</span><span>${t(`status.${p.status}`)}</span></p>
+            <p class="meta"><span>${escapeHtml(p.role ?? p.kind)}</span><span>${digits(p.timeline ?? p.year, lang)}</span><span>${t(`status.${p.status}`)}</span></p>
           </a>
         </li>`;
 
@@ -248,8 +248,8 @@ const renderAbout = (data, lang, posts, subtleBlog) => {
       </p>
 
       <ul class="proof-strip" aria-label="Highlights">
+        <li><strong>${escapeHtml(profile.proof.dofixoUsers)}</strong><span>${escapeHtml(profile.proof.dofixoSummary)}</span></li>
         <li><strong>${digits(c.projects.length, lang)}</strong><span>${l.productsShipped}</span></li>
-        <li><strong>${l.liveSaas}</strong><span>${escapeHtml(profile.proof.dofixoSummary)}</span></li>
         <li><a href="${github.href}" target="_blank" rel="me noopener"><strong>${escapeHtml(github.handle)}</strong><span>${l.githubContrib}</span></a></li>
       </ul>
 
@@ -281,10 +281,10 @@ ${c.projects.map((p) => card(p, lang, t)).join("\n")}
       </dl>
 
       <h2>${l.education}</h2>
-      <p><strong>${escapeHtml(profile.education)}</strong><br>${escapeHtml(profile.university)}</p>
+      <p><strong>${escapeHtml(profile.education)}</strong>${profile.graduationYear ? ` · ${escapeHtml(profile.graduationYear)}` : ""}<br>${escapeHtml(profile.university)}</p>
 
       <h2>${l.languages}</h2>
-      <p>${escapeHtml(c.languages.map((x) => (x.level ? `${x.language} — ${x.level}` : x.language)).join(" · "))}</p>
+      <p>${escapeHtml(c.languages.map((x) => (x.level ? `${x.language} (${x.level})` : x.language)).join(" · "))}</p>
 ${c.testimonials?.length ? `
       <h2>${l.testimonials}</h2>
       <ul class="testimonials">
@@ -514,7 +514,7 @@ const renderContact = (data, lang, subtleBlog) => {
   const body = `${siteHeader(lang, { active: "contact", otherHref: contactPath(other(lang)), appHash: "#/contact", subtleBlog })}
     <main id="main-content" tabindex="-1" class="narrow">
       <h1>${l.contact}</h1>
-      <p class="lede">${l.contactLede}</p>
+      <p class="lede">${escapeHtml(profile.availability)}</p>
       <p class="workflow" style="margin-top:0"><strong>${escapeHtml(profile.location)}</strong><br>${escapeHtml(profile.remoteNote)}</p>
 
       <div class="contact-card">

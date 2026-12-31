@@ -1,6 +1,8 @@
 {
   "trailingSlash": true,
   "redirects": [
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/", "destination": "/", "permanent": true },
     { "source": "/projects/siemanage", "destination": "/projects/", "permanent": true },
     { "source": "/projects/siemanage/", "destination": "/projects/", "permanent": true },
     { "source": "/projects/dashstack", "destination": "/projects/", "permanent": true },

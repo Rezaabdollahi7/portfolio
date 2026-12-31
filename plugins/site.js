@@ -102,6 +102,11 @@ export default function site({ postsDir = "blog/posts" } = {}) {
 
       server.middlewares.use(async (req, res, next) => {
         const path = (req.url ?? "").split("?")[0];
+        if (/^\/en\/?$/.test(path)) {
+          res.statusCode = 301;
+          res.setHeader("Location", "/");
+          return res.end();
+        }
         const removed = /^(\/fa)?\/projects\/(siemanage|dashstack|siemenspart|maliko)\/?$/.exec(path);
         if (removed) {
           res.statusCode = 301;

@@ -24,7 +24,7 @@ const formatExpItems = (list) =>
   });
 
 const formatLangs = (list) =>
-  list.map((l) => (l.level ? `${l.language} — ${l.level}` : l.language)).join("; ");
+  list.map((l) => (l.level ? `${l.language} (${l.level})` : l.language)).join(" · ");
 
 export const notes = [
   {
@@ -50,10 +50,10 @@ export const notes = [
       {
         type: "ul",
         items: [
-          "Running [Dofixo](app:safari/dofixo), a live multi-tenant SaaS for repair workshops.",
+          "Running [Dofixo](app:safari/dofixo) — live multi-tenant SaaS, 100+ users.",
           "Built [YouTube Learner](app:safari/youtube-learner), a Persian-first AI tool for learning from English YouTube videos.",
           "Building [Finora](app:safari/finora), an open-source, self-hosted finance manager.",
-          "Shipped a [secure multi-tenant assessment dashboard](app:safari/assessment) with NestJS and Next.js.",
+          "Co-built a [secure multi-tenant assessment dashboard](app:safari/assessment) (team project with omid-baghery) with NestJS and Next.js.",
           "Founded [NextApps](app:safari/nextapps), a small digital product studio (launching soon).",
         ],
       },
@@ -198,10 +198,10 @@ export const notesFa = [
       {
         type: "ul",
         items: [
-          "[دوفیکسو](app:safari/dofixo) را اداره می‌کنم؛ یک SaaS فعال و چندمستاجره برای تعمیرگاه‌ها.",
+          "[دوفیکسو](app:safari/dofixo) را اداره می‌کنم — SaaS فعال و چندمستاجره با بیش از ۱۰۰ کاربر.",
           "[یوتیوب‌لرنر](app:safari/youtube-learner) را ساختم؛ ابزاری فارسی‌محور برای یادگیری از ویدیوهای انگلیسی یوتیوب با کمک هوش مصنوعی.",
           "[Finora](app:safari/finora) را می‌سازم؛ برنامه متن‌باز مدیریت مالی که روی سرور خودتان اجرا می‌شود.",
-          "یک [داشبورد ارزیابی امنیتی چندمستاجره](app:safari/assessment) با NestJS و Next.js ساختم.",
+          "با مشارکت تیمی (همراه با omid-baghery) یک [داشبورد ارزیابی امنیتی چندمستاجره](app:safari/assessment) با NestJS و Next.js ساختیم.",
           "بنیان‌گذار [NextApps](app:safari/nextapps) هستم؛ استودیوی کوچک محصولات دیجیتال (در حال راه‌اندازی).",
         ],
       },

@@ -170,7 +170,7 @@ const buildIndex = (locale, t) => {
   ].map((r) => ({ ...r, terms: normalize(`${r.title} ${r.terms}`) }));
 };
 
-const SUGGESTED = ["project-dofixo", "project-youtube-learner", "project-finora", "app-notes", "app-resume", "act-message"];
+const SUGGESTED = ["project-dofixo", "project-youtube-learner", "project-finora", "app-blog", "app-notes", "app-resume", "act-message"];
 
 // Mounted only while open, so every open starts with a clean query.
 const SpotlightPanel = () => {

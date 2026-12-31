@@ -22,20 +22,16 @@ export const profile = {
   resumeUrl: "/files/reza-abdollahi-resume.pdf",
   resumeOnePageUrl: "/files/reza-abdollahi-resume-1page.pdf",
   resumeFaUrl: "/files/reza-abdollahi-resume-fa.pdf",
-  availability: "Open to freelance and full-time full-stack roles",
+  availability: "Available now for freelance projects and remote full-stack roles.",
   remoteNote: "Remote-friendly · Replies within 1 business day",
-  // [REZA TO CONFIRM: availability start date]
-  availableFrom: null,
-  // [REZA TO CONFIRM: contract type and payment route for international clients]
-  contractingNote: null,
+  availableFrom: "Now",
   education: "B.Sc. in Computer Engineering",
   university: "Azerbaijan Shahid Madani University · Tabriz, Iran",
-  // [REZA TO CONFIRM: graduation year]
-  graduationYear: null,
+  graduationYear: "2021–2025",
   summary: [
     "I'm a Full-Stack Software Engineer focused on AI-augmented product development and building practical, Persian-first SaaS and web applications.",
     "I work primarily with React, Next.js, TypeScript, Node.js and PostgreSQL, taking products from architecture and database design through UI, testing and deployment. I care about multi-tenant isolation, clean data modeling and software built right-to-left from day one.",
-    "I also founded NextApps, a small digital product studio (launching soon). Recent work includes Dofixo, a live multi-tenant SaaS for repair workshops, YouTube Learner, a Persian-first AI study tool, and Finora, a self-hosted household finance manager on the Jalali calendar.",
+    "I also founded NextApps, a small digital product studio (launching soon). Recent work includes Dofixo (live multi-tenant SaaS, 100+ users), YouTube Learner, a Persian-first AI study tool, and Finora, a self-hosted household finance manager on the Jalali calendar.",
   ],
   aiWorkflow:
     "AI-augmented development workflow (Claude, Antigravity and other agentic coding tools) for architecture exploration, implementation, debugging, research and product growth — with human-owned architecture, code review, security, testing and deployment.",
@@ -48,12 +44,10 @@ export const profile = {
   ],
   stack: ["React", "Next.js", "TypeScript", "Node.js", "Express", "NestJS", "PostgreSQL", "Prisma", "Docker"],
   motto: "Always learning, building, and turning ideas into reliable products.",
-  // Proof strip: only verified counts are shown.
-  // [REZA TO CONFIRM: Dofixo registered accounts and paying workshops/companies]
+  // Proof strip: publish only "100+ users" (no paying-company or account counts).
   proof: {
-    dofixoAccounts: null,
-    dofixoPayingWorkshops: null,
-    dofixoSummary: "Dofixo: live multi-tenant SaaS for repair workshops",
+    dofixoUsers: "100+ users",
+    dofixoSummary: "Dofixo — live multi-tenant SaaS, 100+ users",
   },
 };
 
@@ -66,14 +60,15 @@ export const profileFa = {
   headline: "مهندس نرم‌افزار فول‌استک · توسعه محصول با کمک هوش مصنوعی · SaaS فارسی‌محور",
   location: "تهران، ایران · دورکار، هم‌زمان با ساعات کاری اروپا (UTC+3:30)",
   city: "تهران، ایران",
-  availability: "آماده همکاری فریلنس و تمام‌وقت در نقش فول‌استک",
+  availability: "همین الان آماده همکاری برای پروژه‌های فریلنس و نقش‌های تمام‌وقت دورکاری فول‌استک.",
   remoteNote: "مناسب همکاری دورکاری · پاسخ‌گویی حداکثر تا ۱ روز کاری",
   education: "کارشناسی مهندسی کامپیوتر",
   university: "دانشگاه شهید مدنی آذربایجان · تبریز",
+  graduationYear: "۱۴۰۰–۱۴۰۴",
   summary: [
     "مهندس نرم‌افزار فول‌استک هستم با تمرکز بر توسعه محصول با کمک هوش مصنوعی و ساخت SaaS و وب‌اپلیکیشن‌های کاربردی و فارسی‌محور.",
     "بیشتر با React، Next.js، TypeScript، Node.js و PostgreSQL کار می‌کنم و محصول را از معماری و طراحی پایگاه داده تا رابط کاربری، تست و استقرار پیش می‌برم. جداسازی داده‌های چندمستاجره، مدل‌سازی تمیز و طراحی راست‌به‌چپ از روز اول برایم اولویت دارد.",
-    "بنیان‌گذار استودیوی محصولات دیجیتال NextApps (در حال راه‌اندازی) هم هستم. از کارهای اخیرم می‌توانم به دوفیکسو (یک SaaS فعال و چندمستاجره برای تعمیرگاه‌ها)، یوتیوب‌لرنر (ابزار مطالعه فارسی با هوش مصنوعی) و Finora (مدیریت مالی خودمیزبان با تقویم شمسی) اشاره کنم.",
+    "بنیان‌گذار استودیوی محصولات دیجیتال NextApps (در حال راه‌اندازی) هم هستم. از کارهای اخیرم می‌توانم به دوفیکسو (SaaS فعال و چندمستاجره با بیش از ۱۰۰ کاربر)، یوتیوب‌لرنر (ابزار مطالعه فارسی با هوش مصنوعی) و Finora (مدیریت مالی خودمیزبان با تقویم شمسی) اشاره کنم.",
   ],
   aiWorkflow:
     "جریان کاری توسعه با کمک هوش مصنوعی (Claude، Antigravity و سایر ابزارهای کدنویسی عامل‌محور) برای بررسی معماری، پیاده‌سازی، دیباگ، پژوهش و رشد محصول؛ در حالی که مالکیت معماری، بازبینی کد، امنیت، تست و استقرار کاملاً بر عهده من است.",
@@ -85,9 +80,8 @@ export const profileFa = {
   ],
   motto: "همیشه در حال یادگیری، ساختن و تبدیل ایده به محصول قابل اعتماد.",
   proof: {
-    dofixoAccounts: null,
-    dofixoPayingWorkshops: null,
-    dofixoSummary: "دوفیکسو: SaaS فعال و چندمستاجره برای تعمیرگاه‌ها",
+    dofixoUsers: "بیش از ۱۰۰ کاربر",
+    dofixoSummary: "دوفیکسو — SaaS فعال و چندمستاجره، بیش از ۱۰۰ کاربر",
   },
 };
 
@@ -126,14 +120,12 @@ export const experience = [
     role: "Software Engineer",
     company: "Siemenspart",
     companyUrl: null,
-    // [REZA TO CONFIRM: start month/year]
-    dates: "Present",
-    // [REZA TO CONFIRM: permission to describe Dofixo's origin at Siemenspart]
+    dates: "Oct 2025 – Present",
+    // [REZA TO CONFIRM: permission to describe Dofixo's origin at Siemenspart — do not publish yet]
     originConfirmed: false,
     summary: "Internal software development for repair and industrial-operations workflows.",
-    // [REZA TO CONFIRM: 2–3 concrete outcomes/numbers + origin confirmation]
     bullets: [
-      "Solo-shipped internal software end to end, from architecture and database design through UI, testing and deployment.",
+      "Developing and maintaining internal software end to end, from architecture and database design through UI, testing and deployment.",
     ],
   },
   {
@@ -154,16 +146,15 @@ export const experience = [
     role: "Software Developer",
     company: "FarmSens",
     companyUrl: "https://farm-sens.com",
-    // [REZA TO CONFIRM: start–end month/year, approx. 2024–2025]
+    // [REZA TO CONFIRM: dates, exact stack, and screenshots (pending 2027-01-02)]
     dates: null,
-    // [REZA TO CONFIRM: exact production stack (e.g. Python/Django or otherwise)]
     stack: null,
     summary:
       "Developed the FarmSens smart-agriculture and irrigation web application end to end: soil-sensor monitoring, irrigation and fertigation management, alerts, task calendar and historical trends.",
     bullets: [
       "Built soil-sensor monitoring views, irrigation/fertigation workflows, alert handling, a task calendar and historical trend screens end to end.",
     ],
-    // Note: marketing site is in English while the logged-out app UI currently renders in Persian.
+    // Note: marketing site is in English while the logged-out app UI currently presents in Persian.
     note: "External product link shows the FarmSens platform site.",
   },
 ];
@@ -172,10 +163,10 @@ export const experienceFa = {
   siemenspart: {
     role: "مهندس نرم‌افزار",
     company: "زیمنس‌پارت",
-    dates: "تا اکنون",
+    dates: "مهر ۱۴۰۴ – تا اکنون",
     summary: "توسعه نرم‌افزارهای داخلی برای جریان‌های کاری تعمیراتی و صنعتی.",
     bullets: [
-      "توسعه و تحویل یکپارچه نرم‌افزارهای داخلی از معماری و طراحی پایگاه داده تا رابط کاربری، تست و استقرار.",
+      "توسعه و نگهداری یکپارچه نرم‌افزارهای داخلی از معماری و طراحی پایگاه داده تا رابط کاربری، تست و استقرار.",
     ],
   },
   nextapps: {
@@ -200,16 +191,15 @@ export const experienceFa = {
   },
 };
 
-// Languages. English proficiency level intentionally omitted until confirmed.
-// [REZA TO CONFIRM: English proficiency level, e.g. professional working proficiency]
+// Languages. Confirmed: Persian (Native), English (Intermediate). No CEFR claim or Turkish.
 export const languages = [
   { language: "Persian", level: "Native" },
-  { language: "English", level: null },
+  { language: "English", level: "Intermediate" },
 ];
 
 export const languagesFa = [
   { language: "فارسی", level: "زبان مادری" },
-  { language: "انگلیسی", level: null },
+  { language: "انگلیسی", level: "متوسط" },
 ];
 
 // Testimonials: ONLY populate with real quotes supplied by Reza with name,
@@ -227,7 +217,6 @@ export const skillCategoriesFa = {
 };
 
 // Skills aligned strictly with evidence in the active portfolio projects.
-// [REZA TO CONFIRM: keep Python/Django as production skill with evidence, or remove from LinkedIn]
 export const skills = [
   {
     category: "Frontend",

@@ -257,7 +257,7 @@ def build_en_body(data, compact=False):
 
     parts.append(h2("Projects"))
     for proj in data["projects"]:
-        title = f'{x(proj["title"])} <text:span text:style-name="Muted">· {x(proj["kind"])}</text:span>'
+        title = f'{x(proj["title"])} <text:span text:style-name="Muted">· {x(proj.get("role") or proj["kind"])}</text:span>'
         if proj.get("links"):
             first = proj["links"][0]
             label = first["href"].replace("https://", "").replace("http://", "")
@@ -265,7 +265,8 @@ def build_en_body(data, compact=False):
         timeline = proj.get("timeline") or proj["year"]
         title += f'  <text:span text:style-name="Muted">·  {x(timeline)}</text:span>'
         parts.append(p(title, "ItemHead", raw=True))
-        parts.append(p(proj["summary"], "Body"))
+        summary_text = f'{pr["proof"]["dofixoSummary"]}. {proj["summary"]}' if proj["id"] == "dofixo" else proj["summary"]
+        parts.append(p(summary_text, "Body"))
         if compact:
             # Keep compact variant strictly 1 page with the strongest technical bullet per key project.
             if proj["id"] in ("dofixo", "youtube-learner", "finora", "assessment"):
@@ -285,16 +286,17 @@ def build_en_body(data, compact=False):
         )
 
     parts.append(h2("Education"))
+    grad = f' · {x(pr["graduationYear"])}' if pr.get("graduationYear") else ""
     parts.append(
         p(
-            f'<text:span text:style-name="Bold">{x(pr["education"])}</text:span> — {x(pr["university"])}',
+            f'<text:span text:style-name="Bold">{x(pr["education"])}</text:span>{grad} — {x(pr["university"])}',
             "Body",
             raw=True,
         )
     )
 
     parts.append(h2("Languages"))
-    langs = [f'{l["language"]} — {l["level"]}' if l.get("level") else l["language"] for l in data["languages"]]
+    langs = [f'{l["language"]} ({l["level"]})' if l.get("level") else l["language"] for l in data["languages"]]
     parts.append(p("  ·  ".join(langs), "Body"))
     return "\n".join(parts)
 
@@ -344,7 +346,7 @@ def build_fa_body(data):
     for proj in data["projects"]:
         fa = data["projectsFa"].get(proj["id"], {})
         p_loc = {**proj, **fa}
-        title = f'{x(p_loc["title"])} <text:span text:style-name="Muted">· {x(p_loc["kind"])}</text:span>'
+        title = f'{x(p_loc["title"])} <text:span text:style-name="Muted">· {x(p_loc.get("role") or p_loc["kind"])}</text:span>'
         if proj.get("links"):
             first = proj["links"][0]
             label = first["href"].replace("https://", "").replace("http://", "")
@@ -352,7 +354,8 @@ def build_fa_body(data):
         timeline = p_loc.get("timeline") or proj["year"]
         title += f'  <text:span text:style-name="Muted">·  {x(timeline)}</text:span>'
         parts.append(p(title, "ItemHead", raw=True))
-        parts.append(p(p_loc["summary"], "Body"))
+        summary_text = f'{pr["proof"]["dofixoSummary"]}. {p_loc["summary"]}' if proj["id"] == "dofixo" else p_loc["summary"]
+        parts.append(p(summary_text, "Body"))
         parts.append(bullet_list(p_loc["highlights"][:2], rtl=True))
         parts.append(p(f'تکنولوژی‌ها: {" · ".join(proj["stack"])}', "Stack"))
 
@@ -368,16 +371,17 @@ def build_fa_body(data):
         )
 
     parts.append(h2("تحصیلات"))
+    grad_fa = f' · {x(pr["graduationYear"])}' if pr.get("graduationYear") else ""
     parts.append(
         p(
-            f'<text:span text:style-name="Bold">{x(pr["education"])}</text:span> — {x(pr["university"])}',
+            f'<text:span text:style-name="Bold">{x(pr["education"])}</text:span>{grad_fa} — {x(pr["university"])}',
             "Body",
             raw=True,
         )
     )
 
     parts.append(h2("زبان‌ها"))
-    langs = [f'{l["language"]} — {l["level"]}' if l.get("level") else l["language"] for l in data["languagesFa"]]
+    langs = [f'{l["language"]} ({l["level"]})' if l.get("level") else l["language"] for l in data["languagesFa"]]
     parts.append(p("  ·  ".join(langs), "Body"))
     return "\n".join(parts)
 
