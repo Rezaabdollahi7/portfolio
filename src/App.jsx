@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import MenuBar from "./components/menubar/MenuBar";
 import Dock from "./components/Dock";
 import Welcome from "./components/desktop/Welcome";
@@ -12,12 +13,13 @@ import ContextMenu from "./components/desktop/ContextMenu";
 import Toast from "./components/Toast";
 import { windows } from "./windows";
 import useUiStore from "#store/ui";
+import useWindowStore, { WELCOME_SEEN_KEY } from "#store/window";
 import { useIsMobile } from "./hooks/useMediaQuery";
 import { useApplyTheme } from "./hooks/useTheme";
 import { useGlobalShortcuts } from "./hooks/useGlobalShortcuts";
 import { useDeepLink } from "./hooks/useDeepLink";
 import { useMobileBackNavigation } from "./hooks/useMobileBackNavigation";
-import { openApp } from "./lib/actions";
+import { safeStorage } from "./lib/storage";
 import { useApplyLocale } from "./i18n/useApplyLocale";
 import { useT } from "./i18n";
 
@@ -33,30 +35,50 @@ const App = () => {
   useApplyLocale();
   const t = useT();
   const isMobile = useIsMobile();
+  const desktopResetCount = useWindowStore((s) => s.desktopResetCount);
   useGlobalShortcuts(isMobile);
   useMobileBackNavigation(isMobile);
   useDeepLink();
   const brightness = useUiStore((s) => s.brightness);
 
+  // First desktop visit without a deep link: show the focused Welcome window
+  // with the desktop visible behind it.
+  useEffect(() => {
+    if (isMobile || window.location.hash) return;
+    if (safeStorage.getItem(WELCOME_SEEN_KEY)) return;
+    useWindowStore.getState().openWindow("welcome");
+  }, [isMobile]);
+
+  const skipToContent = () => {
+    const main = document.getElementById("main-content");
+    if (main) main.focus({ preventScroll: false });
+  };
+
   return (
     <>
-      <button type="button" className="skip-link" onClick={() => openApp("safari")}>
+      <a href="#main-content" className="skip-link" onClick={skipToContent}>
         {t("skip")}
-      </button>
+      </a>
 
       {isMobile ? (
         <MobileHome />
       ) : (
         <>
           <MenuBar />
-          <main className="desktop" aria-label={t("menu.desktop")} onContextMenu={onDesktopContextMenu}>
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="desktop"
+            aria-label={t("menu.desktop")}
+            onContextMenu={onDesktopContextMenu}
+          >
             <div className="widgets">
               <CalendarWidget />
               <WeatherWidget />
             </div>
             <Welcome />
             <GitHubWidget className="is-desktop" />
-            <DesktopIcons />
+            <DesktopIcons key={desktopResetCount} />
           </main>
           <Dock />
           <MissionControl />

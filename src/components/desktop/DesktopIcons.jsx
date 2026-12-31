@@ -4,6 +4,7 @@ import { Draggable } from "gsap/Draggable";
 import { useGSAP } from "@gsap/react";
 import { openProject, openWindow } from "../../lib/actions";
 import { prefetchWindow } from "../../windows";
+import BidiFileName from "../BidiFileName";
 import { useT } from "../../i18n";
 import { useContent } from "../../i18n/content";
 
@@ -57,7 +58,9 @@ const DesktopIcons = () => {
             onClick={() => Date.now() - lastDrag.current > 250 && item.open()}
           >
             <img src={item.icon} alt="" width="64" height="64" draggable="false" />
-            <span>{nameOf(item)}</span>
+            <span>
+              <BidiFileName name={nameOf(item)} />
+            </span>
           </button>
         </li>
       ))}

@@ -29,7 +29,7 @@ export const finderLabels = {
     trash: "سطل زباله",
     caseStudy: "مطالعه موردی",
     sourceCode: "سورس کد",
-    aboutFile: "درباره-من.txt",
+    aboutFile: "درباره‌ی من.txt",
     notes: "یادداشت‌ها",
     resumeFile: "رزومه.pdf",
     trashReadme: "چرا-اینجا-هستند.txt",

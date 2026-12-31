@@ -3,14 +3,14 @@ import { useLocale } from "./locale";
 
 const META = {
   en: {
-    title: "Reza Abdollahi · Software Engineer",
+    title: "Reza Abdollahi · Full-Stack Software Engineer",
     description:
-      "Reza Abdollahi is a full-stack software engineer in Tehran and founder of NextApps, building practical, scalable products with React, Next.js, TypeScript and Node.js. Explore projects like Dofixo and Finora in a macOS-style portfolio.",
+      "Reza Abdollahi is a Full-Stack Software Engineer in Tehran, Iran — AI-augmented product development and Persian-first SaaS. Explore Dofixo, YouTube Learner, Finora and more.",
   },
   fa: {
-    title: "رضا عبداللهی · مهندس نرم‌افزار",
+    title: "رضا عبداللهی · مهندس نرم‌افزار فول‌استک",
     description:
-      "رضا عبداللهی، مهندس نرم‌افزار فول‌استک در تهران و بنیان‌گذار NextApps. محصولات نرم‌افزاری کاربردی و مقیاس‌پذیر با React، Next.js، TypeScript و Node.js می‌سازد. پروژه‌هایی مثل دوفیکسو و Finora را در پورتفولیویی به سبک macOS ببینید.",
+      "رضا عبداللهی، مهندس نرم‌افزار فول‌استک در تهران — توسعه محصول با کمک هوش مصنوعی و SaaS فارسی‌محور. پروژه‌های دوفیکسو، یوتیوب‌لرنر، Finora و سایر کارها را ببینید.",
   },
 };
 

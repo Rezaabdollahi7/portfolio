@@ -23,6 +23,7 @@ const Menu = ({ x, y }) => {
     "-",
     { id: "mc", label: t("ctx.missionControl"), hint: "F3", run: () => ui().toggleMissionControl() },
     { id: "desktop", label: t("ctx.showDesktop"), hint: "⌥D", run: () => useWindowStore.getState().toggleShowDesktop() },
+    { id: "reset", label: t("ctx.resetDesktop"), run: () => useWindowStore.getState().resetDesktop() },
     "-",
     { id: "wallpaper", label: t("ctx.wallpaper"), run: () => openApp("settings") },
     { id: "dark", label: t(isDark ? "menu.lightMode" : "menu.darkMode"), run: toggleDark },

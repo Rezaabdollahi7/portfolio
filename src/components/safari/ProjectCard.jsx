@@ -27,7 +27,7 @@ const ProjectCard = ({ project, onOpen, featured = false }) => {
         <div className="project-card-meta">
           <span>{project.kind}</span>
           <span aria-hidden="true">·</span>
-          <span>{localizeDigits(project.year)}</span>
+          <span>{localizeDigits(project.timeline ?? project.year)}</span>
           <span className="status-pill" data-status={project.status}>
             {t(`status.${project.status}`)}
           </span>

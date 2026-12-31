@@ -6,7 +6,7 @@
     <title>Reza Abdollahi · Full-Stack Software Engineer</title>
     <meta
       name="description"
-      content="Reza Abdollahi is a full-stack software engineer in Tehran and founder of NextApps, building practical, scalable products with React, Next.js, TypeScript and Node.js. Explore projects like Dofixo and Finora in a macOS-style portfolio."
+      content="Reza Abdollahi — Full-Stack Software Engineer in Tehran, Iran (Remote, UTC+3:30). AI-augmented product development and Persian-first SaaS. Explore Dofixo, YouTube Learner, Finora and more."
     />
     <meta name="author" content="Reza Abdollahi" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -28,7 +28,7 @@
     <meta property="og:title" content="Reza Abdollahi · Full-Stack Software Engineer" />
     <meta
       property="og:description"
-      content="A portfolio you can explore like a Mac. Projects, notes, a terminal and more."
+      content="AI-augmented product development · Persian-first SaaS. Tehran, Iran · Remote (UTC+3:30). View projects, resume and contact details."
     />
     <meta property="og:url" content="https://srezadev.ir/" />
     <meta property="og:locale" content="en_US" />
@@ -36,11 +36,12 @@
     <meta property="og:image" content="https://srezadev.ir/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Reza Abdollahi — Full-Stack Software Engineer · AI-augmented product development · Persian-first SaaS" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Reza Abdollahi · Full-Stack Software Engineer" />
     <meta
       name="twitter:description"
-      content="A portfolio you can explore like a Mac. Projects, notes, a terminal and more."
+      content="AI-augmented product development · Persian-first SaaS. Tehran, Iran · Remote (UTC+3:30)."
     />
     <meta name="twitter:image" content="https://srezadev.ir/og-image.png" />
 
@@ -48,6 +49,7 @@
 
     <script>
       // Apply the saved (or system) theme before first paint to avoid a flash.
+      // Never redirect / to /fa/ based on stored preference or browser language.
       (function () {
         try {
           var s = JSON.parse(localStorage.getItem("portfolio:settings") || "{}").state || {};
@@ -55,14 +57,6 @@
           var a = s.appearance || (legacy === "dark" || legacy === "light" ? legacy : "auto");
           var dark = a === "dark" || (a === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
           if (dark) document.documentElement.classList.add("dark");
-        } catch (e) {}
-        // A visitor who picked Persian before gets it from the first paint.
-        try {
-          var l = localStorage.getItem("portfolio:locale");
-          if (l === "fa" || (!l && /^fa/i.test(navigator.language || ""))) {
-            document.documentElement.lang = "fa";
-            document.documentElement.dir = "rtl";
-          }
         } catch (e) {}
       })();
     </script>
@@ -74,24 +68,24 @@
     <noscript>
       <main style="font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.6; background: #fff; color: #1d1d1f; border-radius: 12px">
         <h1>Reza Abdollahi</h1>
-        <p>Full-stack software engineer in Tehran and founder of NextApps, building practical, scalable products with React, Next.js, TypeScript and Node.js.</p>
+        <p>Full-Stack Software Engineer · AI-augmented product development · Persian-first SaaS. Tehran, Iran · Remote, overlapping European working hours (UTC+3:30).</p>
         <h2>Projects</h2>
         <ul>
           <li><a href="/projects/dofixo/">Dofixo</a>: multi-tenant SaaS for repair workshops</li>
           <li><a href="/projects/youtube-learner/">YouTube Learner</a>: learn from English YouTube videos in Persian, with AI</li>
           <li><a href="/projects/finora/">Finora</a>: self-hosted household finance manager</li>
           <li><a href="/projects/secure-assessment-dashboard/">Secure Assessment Dashboard</a>: multi-tenant, role-based security findings tracker (NestJS, Next.js)</li>
-          <li><a href="/projects/nextapps/">NextApps</a>: the digital product studio I founded</li>
-          <li><a href="/projects/siemanage/">SieManage</a>: real-time task management for teams</li>
-          <li><a href="/projects/dashstack/">DashStack</a>: open-source admin dashboard</li>
+          <li><a href="/projects/nextapps/">NextApps</a>: digital product studio (launching soon)</li>
+          <li><a href="/projects/macos-portfolio/">macOS Portfolio</a>: interactive desktop portfolio</li>
         </ul>
         <p>
           <a href="/about/">About</a> ·
-          <a href="/projects/">All projects</a> ·
+          <a href="/projects/">Projects</a> ·
           <a href="/blog/">Blog</a> ·
-          <a href="mailto:srezaabdollahi7@gmail.com">Email</a> ·
-          <a href="https://github.com/Rezaabdollahi7">GitHub</a> ·
           <a href="/files/reza-abdollahi-resume.pdf">Resume (PDF)</a> ·
+          <a href="/contact/">Contact</a> ·
+          <a href="https://github.com/Rezaabdollahi7">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/rezaabdollahi7/">LinkedIn</a> ·
           <a href="/fa/" hreflang="fa" lang="fa">فارسی</a>
         </p>
       </main>

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, BatteryFull, Search, SignalHigh, Wifi } from "lucide-react";
+import { ArrowUpRight, BatteryFull, Download, Mail, Search, SignalHigh, Wifi } from "lucide-react";
 import { apps, mobileDockApps, mobileHomeApps } from "#constants";
 import useUiStore from "#store/ui";
 import useWindowStore, { selectFocusedKey } from "#store/window";
@@ -92,6 +92,7 @@ const MobileHome = () => {
     return () => document.removeEventListener("keydown", onKey);
   }, [controlCenterOpen, closeControlCenter]);
   const featured = projects.find((p) => p.id === "dofixo");
+  const resumeHref = locale === "fa" ? profile.resumeFaUrl : profile.resumeUrl;
   // While an app is open full-screen, the home screen is covered: keep it
   // out of the tab order and the accessibility tree.
   const appOpen = useWindowStore((s) => selectFocusedKey(s) !== null);
@@ -101,11 +102,11 @@ const MobileHome = () => {
       if (prefersReducedMotion()) return;
       gsap.from(".ios-animate", {
         opacity: 0,
-        scale: 0.86,
-        y: 12,
-        duration: 0.5,
-        ease: "back.out(1.6)",
-        stagger: 0.025,
+        scale: 0.9,
+        y: 10,
+        duration: 0.45,
+        ease: "power3.out",
+        stagger: 0.02,
       });
     },
     { scope: rootRef },
@@ -132,41 +133,56 @@ const MobileHome = () => {
         </button>
       </header>
 
-      <main ref={homeRef} className="ios-home" aria-label={t("mobile.home")}>
-        <h1 className="sr-only">{t("welcome.heading", { name: profile.name })}</h1>
-        <div className="ios-widgets">
-          <button
-            type="button"
-            className="ios-animate widget ios-profile"
-            onClick={() => openWindow("notes", { noteId: "about" })}
-          >
-            <span className="ios-profile-top">
-              <img
-                className="contact-avatar is-small"
-                src="/images/profile/reza-128.webp"
-                alt=""
-                width="46"
-                height="46"
-                decoding="async"
-              />
-              <span className="availability is-compact">
-                <span className="availability-dot" aria-hidden="true" />
-                {t("mobile.available")}
-              </span>
+      <main id="main-content" tabIndex={-1} ref={homeRef} className="ios-home" aria-label={t("mobile.home")}>
+        {/* First-screen hero CTA card: immediately visible at 360–430px */}
+        <section className="ios-animate widget ios-hero-cta" aria-label={profile.name}>
+          <div className="ios-profile-top">
+            <img
+              className="contact-avatar is-small"
+              src="/images/profile/reza-128.webp"
+              alt={profile.name}
+              width="48"
+              height="48"
+              decoding="async"
+            />
+            <span className="availability is-compact">
+              <span className="availability-dot" aria-hidden="true" />
+              {t("mobile.available")}
             </span>
-            <span className="ios-profile-name">{profile.name}</span>
-            <span className="ios-profile-role">
-              {profile.role} · {t("weather.city")}
-            </span>
-            <span className="ios-profile-cta">
-              {t("mobile.aboutMe")} <ArrowUpRight aria-hidden="true" className="rtl-flip" />
-            </span>
-          </button>
+          </div>
+          <h1 className="ios-hero-name">{profile.name}</h1>
+          <p className="ios-hero-role">{profile.role}</p>
+          <p className="ios-hero-sub">{profile.subtitle}</p>
+          <p className="ios-hero-loc">{profile.city} · {profile.timezoneLabel}</p>
+          <div className="ios-hero-actions">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => openWindow("safari", { home: Date.now() })}
+            >
+              {t("mobile.viewProjects")}
+              <ArrowUpRight aria-hidden="true" className="rtl-flip" />
+            </button>
+            <a className="btn btn-secondary" href={resumeHref} download>
+              <Download aria-hidden="true" />
+              {t("mobile.resumePdf")}
+            </a>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => openWindow("contact")}
+            >
+              <Mail aria-hidden="true" />
+              {t("mobile.contact")}
+            </button>
+          </div>
+        </section>
 
-          <div className="ios-widget-col">
-            <div className="ios-animate">
-              <WeatherWidget compact />
-            </div>
+        <div className="ios-widgets-compact">
+          <div className="ios-animate">
+            <WeatherWidget compact />
+          </div>
+          {featured && (
             <button
               type="button"
               className="ios-animate widget ios-feature"
@@ -177,7 +193,7 @@ const MobileHome = () => {
               <span className="ios-feature-label">{t("mobile.buildingNow")}</span>
               <span className="ios-feature-title">{featured.title}</span>
             </button>
-          </div>
+          )}
         </div>
 
         <ul className="ios-grid">

@@ -2,8 +2,13 @@ import { useMemo } from "react";
 import {
   archive,
   buildLocations,
+  employmentHighlights,
+  experience,
+  experienceFa,
   funFacts,
   funFactsFa,
+  languages,
+  languagesFa,
   notes,
   notesFa,
   profile,
@@ -13,9 +18,16 @@ import {
   skillCategoriesFa,
   skills,
   socials,
+  testimonials,
   trashedProjects,
 } from "#constants";
-import { archiveFa, categoriesFa, linkLabelsFa, projectsFa } from "#constants/projects.fa.js";
+import {
+  archiveFa,
+  categoriesFa,
+  employmentHighlightsFa,
+  linkLabelsFa,
+  projectsFa,
+} from "#constants/projects.fa.js";
 import { getLocale, useLocale } from "./locale";
 
 // Everything content-shaped, in the current language. English is the source;
@@ -26,9 +38,13 @@ const build = (locale) => {
       locale,
       profile,
       socials,
+      experience,
+      languages,
+      testimonials,
       skills,
       funFacts,
       projects,
+      employmentHighlights,
       archive,
       trashedProjects,
       categories: projectCategories,
@@ -47,9 +63,13 @@ const build = (locale) => {
     locale,
     profile: { ...profile, ...profileFa },
     socials,
+    experience: experience.map((e) => ({ ...e, ...experienceFa[e.id] })),
+    languages: languagesFa,
+    testimonials,
     skills: skills.map((g) => ({ ...g, category: skillCategoriesFa[g.category] ?? g.category })),
     funFacts: funFactsFa,
     projects: localizedProjects,
+    employmentHighlights: employmentHighlights.map((e) => ({ ...e, ...employmentHighlightsFa[e.id] })),
     archive: archive.map((a) => ({ ...a, ...archiveFa[a.id] })),
     trashedProjects,
     categories: projectCategories.map((c) => ({ ...c, label: categoriesFa[c.id] ?? c.label })),

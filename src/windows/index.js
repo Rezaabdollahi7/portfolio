@@ -4,6 +4,7 @@ import WindowWrapper from "#hoc/WindowWrapper";
 // Each app's code is loaded the first time it opens (or when its dock icon
 // is hovered), so the desktop paints with almost nothing but the shell.
 export const loaders = {
+  welcome: () => import("./WelcomeWindow"),
   finder: () => import("./Finder"),
   safari: () => import("./Safari"),
   notes: () => import("./Notes"),

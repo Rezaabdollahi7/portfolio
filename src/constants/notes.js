@@ -2,7 +2,29 @@
 // Inline syntax: [label](https://…) opens a link, [label](app:safari/dofixo)
 // opens a window (app:<window>/<optional data id>).
 
-import { profile, profileFa, skills, skillCategoriesFa, funFacts, funFactsFa } from "./profile";
+import {
+  profile,
+  profileFa,
+  experience,
+  experienceFa,
+  skills,
+  skillCategoriesFa,
+  languages,
+  languagesFa,
+  funFacts,
+  funFactsFa,
+} from "./profile";
+
+const formatExpItems = (list) =>
+  list.map((e) => {
+    const header = e.dates ? `${e.role} — ${e.company} (${e.dates})` : `${e.role} — ${e.company}`;
+    const link = e.companyUrl ? ` · [${e.companyUrl.replace(/^https?:\/\//, "")}](${e.companyUrl})` : "";
+    const status = e.status ? ` · ${e.status}` : "";
+    return `${header}${status}${link}: ${e.summary}`;
+  });
+
+const formatLangs = (list) =>
+  list.map((l) => (l.level ? `${l.language} — ${l.level}` : l.language)).join("; ");
 
 export const notes = [
   {
@@ -13,45 +35,44 @@ export const notes = [
     date: "Dec 2026",
     blocks: [
       { type: "h1", text: `hey, I'm ${profile.firstName}` },
-      {
-        type: "p",
-        text: profile.summary[0],
-      },
-      {
-        type: "p",
-        text: profile.summary[1],
-      },
+      { type: "p", text: profile.headline },
+      { type: "p", text: profile.location },
+      { type: "p", text: profile.summary[0] },
+      { type: "p", text: profile.summary[1] },
+      { type: "h2", text: "AI-augmented workflow" },
+      { type: "p", text: profile.aiWorkflow },
+      { type: "h2", text: "experience" },
+      { type: "ul", items: formatExpItems(experience) },
       { type: "h2", text: "currently building and exploring" },
       { type: "ul", items: profile.focus },
-      {
-        type: "p",
-        text: `Tech stack: ${profile.stack.join(" · ")}`,
-      },
-      { type: "h2", text: "right now" },
+      { type: "p", text: `Tech stack: ${profile.stack.join(" · ")}` },
+      { type: "h2", text: "selected work" },
       {
         type: "ul",
         items: [
-          "Founded and run [NextApps](app:safari/nextapps), a small digital product studio.",
-          "Running [Dofixo](app:safari/dofixo), a multi-tenant SaaS for repair workshops.",
+          "Running [Dofixo](app:safari/dofixo), a live multi-tenant SaaS for repair workshops.",
+          "Built [YouTube Learner](app:safari/youtube-learner), a Persian-first AI tool for learning from English YouTube videos.",
           "Building [Finora](app:safari/finora), an open-source, self-hosted finance manager.",
-          "Built [YouTube Learner](app:safari/youtube-learner), a Persian-first tool for learning from English YouTube videos with AI.",
           "Shipped a [secure multi-tenant assessment dashboard](app:safari/assessment) with NestJS and Next.js.",
-          "Writing about what I build on the [blog](app:blog).",
+          "Founded [NextApps](app:safari/nextapps), a small digital product studio (launching soon).",
         ],
       },
+      { type: "h2", text: "languages" },
+      { type: "p", text: formatLangs(languages) },
       { type: "p", text: profile.motto },
       { type: "h2", text: "elsewhere" },
       {
         type: "ul",
         items: [
           "[GitHub](https://github.com/Rezaabdollahi7)",
+          "[LinkedIn](https://www.linkedin.com/in/rezaabdollahi7/)",
           "[Telegram](https://t.me/rezaabdollahi7)",
           `[${profile.email}](mailto:${profile.email})`,
         ],
       },
       {
         type: "p",
-        text: `${profile.availability}. [Send me a message](app:mail) or [read my resume](app:resume).`,
+        text: `${profile.availability}. ${profile.remoteNote}. [Send me a message](app:mail) or [read my resume](app:resume).`,
       },
     ],
   },
@@ -82,10 +103,15 @@ export const notes = [
         type: "p",
         text: "Paste an English YouTube link and get a Persian study workspace: summary, chapters, vocabulary, the transcript and a chat tutor that cites timestamps. [Case study](app:safari/youtube-learner) · [Source](https://github.com/Rezaabdollahi7/Youtube-Learner)",
       },
+      { type: "h2", text: "NextApps" },
+      {
+        type: "p",
+        text: "The digital product studio I founded — website currently launching soon. [Case study](app:safari/nextapps)",
+      },
       { type: "h2", text: "everything else" },
       {
         type: "p",
-        text: "Client sites, dashboards and the occasional experiment. [See all projects](app:safari).",
+        text: "[See all projects](app:safari).",
       },
     ],
   },
@@ -93,7 +119,7 @@ export const notes = [
     id: "stack",
     title: "stack & tools",
     emoji: "🧰",
-    date: "Oct 2026",
+    date: "Dec 2026",
     blocks: [
       { type: "h1", text: "stack & tools" },
       ...skills.map((group) => ({
@@ -131,11 +157,12 @@ export const notes = [
           { text: "Projects in Safari, screenshots in Photos", done: true },
           { text: "Spotlight search and an interactive terminal", done: true },
           { text: "iOS home screen on phones", done: true },
-          { text: "Projects curated from GitHub", done: true },
           { text: "Persian (RTL) version of this site", done: true },
           { text: "Contact form, live GitHub activity", done: true },
           { text: "Mission Control, window tiling and shortcuts", done: true },
-          { text: "Personal dev blog", done: true },
+          { text: "First-visit Welcome window with clear CTAs", done: true },
+          { text: "Experience section and ATS-ready resume PDFs", done: true },
+          { text: "New flagship project slot", done: false },
           { text: "More color themes", done: false },
         ],
       },
@@ -144,6 +171,8 @@ export const notes = [
 ];
 
 // ── Persian ────────────────────────────────────────────────────────────────
+
+const localizedExperienceFa = experience.map((e) => ({ ...e, ...experienceFa[e.id] }));
 
 export const notesFa = [
   {
@@ -154,45 +183,44 @@ export const notesFa = [
     date: "آذر ۱۴۰۵",
     blocks: [
       { type: "h1", text: `سلام، من ${profileFa.firstName} هستم` },
-      {
-        type: "p",
-        text: profileFa.summary[0],
-      },
-      {
-        type: "p",
-        text: profileFa.summary[1],
-      },
+      { type: "p", text: profileFa.headline },
+      { type: "p", text: profileFa.location },
+      { type: "p", text: profileFa.summary[0] },
+      { type: "p", text: profileFa.summary[1] },
+      { type: "h2", text: "جریان کاری تقویت‌شده با هوش مصنوعی" },
+      { type: "p", text: profileFa.aiWorkflow },
+      { type: "h2", text: "تجربه کاری" },
+      { type: "ul", items: formatExpItems(localizedExperienceFa) },
       { type: "h2", text: "در حال ساخت و یادگیری" },
       { type: "ul", items: profileFa.focus },
-      {
-        type: "p",
-        text: `تکنولوژی‌ها: ${profile.stack.join(" · ")}`,
-      },
-      { type: "h2", text: "این روزها" },
+      { type: "p", text: `تکنولوژی‌ها: ${profile.stack.join(" · ")}` },
+      { type: "h2", text: "کارهای منتخب" },
       {
         type: "ul",
         items: [
-          "بنیان‌گذار [NextApps](app:safari/nextapps) هستم؛ یک استودیوی کوچک توسعه محصولات دیجیتال.",
-          "[دوفیکسو](app:safari/dofixo) را اداره می‌کنم؛ یک SaaS چندمستاجره برای تعمیرگاه‌ها.",
-          "[Finora](app:safari/finora) را می‌سازم؛ برنامه متن‌باز مدیریت مالی که روی سرور خودتان اجرا می‌شود.",
+          "[دوفیکسو](app:safari/dofixo) را اداره می‌کنم؛ یک SaaS فعال و چندمستاجره برای تعمیرگاه‌ها.",
           "[یوتیوب‌لرنر](app:safari/youtube-learner) را ساختم؛ ابزاری فارسی‌محور برای یادگیری از ویدیوهای انگلیسی یوتیوب با کمک هوش مصنوعی.",
+          "[Finora](app:safari/finora) را می‌سازم؛ برنامه متن‌باز مدیریت مالی که روی سرور خودتان اجرا می‌شود.",
           "یک [داشبورد ارزیابی امنیتی چندمستاجره](app:safari/assessment) با NestJS و Next.js ساختم.",
-          "درباره چیزهایی که می‌سازم در [وبلاگ](app:blog) می‌نویسم.",
+          "بنیان‌گذار [NextApps](app:safari/nextapps) هستم؛ استودیوی کوچک محصولات دیجیتال (در حال راه‌اندازی).",
         ],
       },
+      { type: "h2", text: "زبان‌ها" },
+      { type: "p", text: formatLangs(languagesFa) },
       { type: "p", text: profileFa.motto },
       { type: "h2", text: "جاهای دیگر" },
       {
         type: "ul",
         items: [
           "[گیت‌هاب](https://github.com/Rezaabdollahi7)",
+          "[لینکدین](https://www.linkedin.com/in/rezaabdollahi7/)",
           "[تلگرام](https://t.me/rezaabdollahi7)",
           `[${profile.email}](mailto:${profile.email})`,
         ],
       },
       {
         type: "p",
-        text: `${profileFa.availability}. [برایم پیام بفرستید](app:mail) یا [رزومه‌ام را بخوانید](app:resume).`,
+        text: `${profileFa.availability}. ${profileFa.remoteNote}. [برایم پیام بفرستید](app:mail) یا [رزومه‌ام را بخوانید](app:resume).`,
       },
     ],
   },
@@ -223,10 +251,15 @@ export const notesFa = [
         type: "p",
         text: "لینک یک ویدیوی انگلیسی یوتیوب را بدهید و یک فضای مطالعه فارسی بگیرید: خلاصه، فصل‌ها، واژه‌ها، متن کامل و دستیاری که با زمان دقیق جواب می‌دهد. [مطالعه موردی](app:safari/youtube-learner) · [سورس کد](https://github.com/Rezaabdollahi7/Youtube-Learner)",
       },
+      { type: "h2", text: "NextApps" },
+      {
+        type: "p",
+        text: "استودیوی محصولات دیجیتالی که بنیان گذاشتم؛ وب‌سایت آن در حال راه‌اندازی است. [مطالعه موردی](app:safari/nextapps)",
+      },
       { type: "h2", text: "بقیه کارها" },
       {
         type: "p",
-        text: "سایت مشتری‌ها، داشبوردها و گاهی هم یک آزمایش. [همه پروژه‌ها را ببینید](app:safari).",
+        text: "[همه پروژه‌ها را ببینید](app:safari).",
       },
     ],
   },
@@ -234,7 +267,7 @@ export const notesFa = [
     id: "stack",
     title: "ابزارها و تکنولوژی‌ها",
     emoji: "🧰",
-    date: "مهر ۱۴۰۵",
+    date: "آذر ۱۴۰۵",
     blocks: [
       { type: "h1", text: "ابزارها و تکنولوژی‌ها" },
       ...skills.map((group) => ({
@@ -272,15 +305,15 @@ export const notesFa = [
           { text: "پروژه‌ها در سافاری و تصاویر در عکس‌ها", done: true },
           { text: "جستجوی Spotlight و ترمینال تعاملی", done: true },
           { text: "صفحه اصلی شبیه iOS روی گوشی", done: true },
-          { text: "پروژه‌ها از روی گیت‌هاب", done: true },
           { text: "نسخه فارسی (راست‌به‌چپ) این سایت", done: true },
           { text: "فرم تماس و فعالیت زنده گیت‌هاب", done: true },
           { text: "Mission Control، چیدمان پنجره‌ها و میان‌برها", done: true },
-          { text: "وبلاگ شخصی", done: true },
+          { text: "پنجره خوشامدگویی بازدید اول با دکمه‌های اقدام اصلی", done: true },
+          { text: "بخش تجربه کاری و رزومه‌های PDF مناسب ATS", done: true },
+          { text: "جایگاه پروژه شاخص جدید", done: false },
           { text: "پوسته‌های رنگی بیشتر", done: false },
         ],
       },
     ],
   },
 ];
-

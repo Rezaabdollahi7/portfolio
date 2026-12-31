@@ -12,6 +12,7 @@ const ProjectDetail = ({ project, onBack, onOpen }) => {
   const index = projects.findIndex((p) => p.id === project.id);
   const nextProject = projects[(index + 1) % projects.length];
   const [primary, ...secondary] = project.links;
+  const timeline = project.timeline ?? project.year;
 
   return (
     <article className="page project-detail">
@@ -21,13 +22,16 @@ const ProjectDetail = ({ project, onBack, onOpen }) => {
 
       <div className="detail-hero">
         <p className="eyebrow">
-          {project.kind} · {localizeDigits(project.year)}
+          {project.role ? `${project.role} · ` : ""}
+          {localizeDigits(timeline)}
           <span className="status-pill" data-status={project.status}>
             {t(`status.${project.status}`)}
           </span>
         </p>
         <h1 className="page-title">{project.title}</h1>
         <p className="page-lede">{project.tagline}</p>
+
+        {project.outcome && <p className="detail-outcome">{project.outcome}</p>}
 
         <div className="detail-actions">
           {primary && (
@@ -37,9 +41,7 @@ const ProjectDetail = ({ project, onBack, onOpen }) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {primary.kind === "source" ? (
-                <Code2 aria-hidden="true" />
-              ) : null}
+              {primary.kind === "source" ? <Code2 aria-hidden="true" /> : null}
               {primary.label}
               <ArrowUpRight aria-hidden="true" className="rtl-flip" />
             </a>
@@ -136,13 +138,25 @@ const ProjectDetail = ({ project, onBack, onOpen }) => {
               <dt>{t("projects.type")}</dt>
               <dd>{project.kind}</dd>
             </div>
+            {project.role && (
+              <div>
+                <dt>{t("projects.role")}</dt>
+                <dd>{project.role}</dd>
+              </div>
+            )}
             <div>
-              <dt>{t("projects.year")}</dt>
-              <dd className="tabular-nums">{localizeDigits(project.year)}</dd>
+              <dt>{t("projects.timeline")}</dt>
+              <dd className="tabular-nums">{localizeDigits(timeline)}</dd>
             </div>
             <div>
-              <dt>{t("projects.status")}</dt>
+              <dt>{t("projects.linkStatus")}</dt>
               <dd>{t(`status.${project.status}`)}</dd>
+            </div>
+            <div>
+              <dt>{t("projects.lastChecked")}</dt>
+              <dd className="tabular-nums">
+                {project.lastChecked ? localizeDigits(project.lastChecked) : t("projects.notChecked")}
+              </dd>
             </div>
             {project.rtl && (
               <div>

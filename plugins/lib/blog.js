@@ -212,7 +212,7 @@ export const postListHtml = (posts, lang, { heading = "h3" } = {}) => {
     .join("\n");
 };
 
-const renderPostPage = (post, lang, site) => {
+const renderPostPage = (post, lang, site, subtleBlog = true) => {
   const v = post.versions[lang];
   const t = L[lang];
   const ol = other(lang);
@@ -243,8 +243,8 @@ const renderPostPage = (post, lang, site) => {
       [v.title, path],
     ]),
   ];
-  const body = `${siteHeader(lang, { active: "blog", otherHref: alt ? postPath(ol, post.slug) : null, appHash: appHash(post.slug) })}
-    <main class="narrow">
+  const body = `${siteHeader(lang, { active: "blog", otherHref: alt ? postPath(ol, post.slug) : null, appHash: appHash(post.slug), subtleBlog })}
+    <main id="main-content" tabindex="-1" class="narrow">
       <article>
         <p class="meta">
           <time datetime="${v.date}">${formatDate(v.date, lang)}</time>
@@ -299,8 +299,9 @@ const renderIndexPage = (posts, lang, site) => {
       [t.title, blogIndexPath(lang)],
     ]),
   ];
-  const body = `${siteHeader(lang, { active: "blog", otherHref: blogIndexPath(other(lang)), appHash: appHash() })}
-    <main class="narrow">
+  const subtleBlog = posts.length < 3;
+  const body = `${siteHeader(lang, { active: "blog", otherHref: blogIndexPath(other(lang)), appHash: appHash(), subtleBlog })}
+    <main id="main-content" tabindex="-1" class="narrow">
       <p class="meta">${t.posts(posts.length)} · <a href="${feedPath(lang)}">RSS</a></p>
       <h1>${t.title}</h1>
       <p class="lede">${t.lede}</p>
@@ -354,14 +355,15 @@ export const blogFiles = (posts, site) => {
   const files = {};
   const urls = [];
   const indexAlt = { en: blogIndexPath("en"), fa: blogIndexPath("fa") };
+  const subtleBlog = posts.length < 3;
   for (const lang of LANGS) {
     files[`${blogIndexPath(lang).slice(1)}index.html`] = renderIndexPage(posts, lang, site);
     files[feedPath(lang).slice(1)] = renderFeed(posts, lang);
-    urls.push({ path: blogIndexPath(lang), alternates: indexAlt, lastmod: posts[0]?.date, priority: 0.7 });
+    urls.push({ path: blogIndexPath(lang), alternates: indexAlt, lastmod: posts[0]?.date ?? new Date().toISOString().slice(0, 10), priority: 0.7 });
     for (const post of posts) {
       const v = post.versions[lang];
       if (!v) continue;
-      files[`${postPath(lang, post.slug).slice(1)}index.html`] = renderPostPage(post, lang, site);
+      files[`${postPath(lang, post.slug).slice(1)}index.html`] = renderPostPage(post, lang, site, subtleBlog);
       urls.push({
         path: postPath(lang, post.slug),
         alternates: Object.fromEntries(Object.keys(post.versions).map((l) => [l, postPath(l, post.slug)])),

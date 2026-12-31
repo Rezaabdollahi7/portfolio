@@ -142,9 +142,12 @@ const findProject = (name) => {
 };
 
 const APP_NAMES = {
+  welcome: "welcome",
   projects: "safari",
   safari: "safari",
   notes: "notes",
+  blog: "blog",
+  music: "music",
   photos: "photos",
   finder: "finder",
   files: "finder",
@@ -156,6 +159,7 @@ const APP_NAMES = {
   settings: "settings",
   terminal: "terminal",
   github: "github",
+  linkedin: "linkedin",
   telegram: "telegram",
   mail: "mail",
   trash: "trash",

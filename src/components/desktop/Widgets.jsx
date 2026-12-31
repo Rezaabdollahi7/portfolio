@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useWeather } from "../../hooks/useWeather";
+import { describeWeather, useWeather } from "../../hooks/useWeather";
 import { useNow } from "../../hooks/useNow";
 import WeatherIcon from "../WeatherIcon";
 import { monthGrid } from "../../lib/calendar";
@@ -60,18 +60,27 @@ export const WeatherWidget = ({ compact = false }) => {
   const w = useWeather();
   const t = useT();
   const city = t("weather.city");
-  const condition = t(`weather.${w.condition}`);
+  const hasData = typeof w.temperature === "number" && typeof w.code === "number";
+  // Derive icon, visible label and aria-label from the exact same `w.code`
+  // and `w.temperature` so screen-reader text never contradicts the visual.
+  const conditionKey = hasData ? describeWeather(w.code) : null;
+  const condition = conditionKey ? t(`weather.${conditionKey}`) : t("weather.unavailable");
+  const ariaLabel = hasData
+    ? t("weather.aria", { city, temp: w.temperature, condition })
+    : t("weather.ariaUnavailable", { city });
   return (
     <section
       className={compact ? "widget weather-widget is-compact" : "widget weather-widget"}
-      aria-label={t("weather.aria", { city, temp: w.temperature, condition })}
+      aria-label={ariaLabel}
     >
       <p className="weather-city">{city}</p>
-      <p className="weather-temp tabular-nums">{localizeDigits(w.temperature)}°</p>
+      <p className="weather-temp tabular-nums">{hasData ? `${localizeDigits(w.temperature)}°` : "—"}</p>
       <div className="weather-foot">
-        <WeatherIcon code={w.code} className="weather-icon" />
+        {hasData && <WeatherIcon code={w.code} className="weather-icon" />}
         <p className="weather-cond">{condition}</p>
-        <p className="weather-range tabular-nums">{t("weather.range", { high: w.high, low: w.low })}</p>
+        {typeof w.high === "number" && typeof w.low === "number" && (
+          <p className="weather-range tabular-nums">{t("weather.range", { high: w.high, low: w.low })}</p>
+        )}
       </div>
     </section>
   );

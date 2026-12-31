@@ -1,3 +1,21 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/projects/siemanage", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/siemanage/", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/dashstack", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/dashstack/", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/siemenspart", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/siemenspart/", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/maliko", "destination": "/projects/", "permanent": true },
+    { "source": "/projects/maliko/", "destination": "/projects/", "permanent": true },
+    { "source": "/fa/projects/siemanage", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/siemanage/", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/dashstack", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/dashstack/", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/siemenspart", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/siemenspart/", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/maliko", "destination": "/fa/projects/", "permanent": true },
+    { "source": "/fa/projects/maliko/", "destination": "/fa/projects/", "permanent": true }
+  ]
 }

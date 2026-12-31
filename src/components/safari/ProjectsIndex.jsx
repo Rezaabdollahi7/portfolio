@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import { useContent } from "../../i18n/content";
+import { openWindow } from "../../lib/actions";
 import { localizeDigits, useT } from "../../i18n";
 import ProjectCard from "./ProjectCard";
 
 const ProjectsIndex = ({ onOpen }) => {
   const t = useT();
-  const { projects, archive, categories } = useContent();
+  const { projects, employmentHighlights, archive, categories } = useContent();
   const [filter, setFilter] = useState("all");
   const visible =
     filter === "all" ? projects : projects.filter((p) => p.category === filter);
@@ -44,6 +45,39 @@ const ProjectsIndex = ({ onOpen }) => {
           />
         ))}
       </div>
+
+      {employmentHighlights?.length > 0 && (
+        <section className="archive" aria-labelledby="employment-title">
+          <h2 id="employment-title" className="section-title">
+            {t("projects.employmentWork")}
+          </h2>
+          <ul className="archive-list">
+            {employmentHighlights.map((item) => (
+              <li key={item.id} className="archive-row">
+                <span className="archive-year">{item.role}</span>
+                <div className="archive-main">
+                  <p className="archive-name">{item.title}</p>
+                  <p className="archive-desc">{item.description}</p>
+                  <p className="archive-stack">{t("projects.employmentNote")}</p>
+                </div>
+                <div className="archive-links">
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.href.replace(/^https?:\/\//, "")}{" "}
+                    <ArrowUpRight aria-hidden="true" className="rtl-flip" />
+                  </a>
+                  <button
+                    type="button"
+                    className="text-link"
+                    onClick={() => openWindow("notes", { noteId: "about" })}
+                  >
+                    {t("projects.viewExperience")}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="archive" aria-labelledby="archive-title">
         <h2 id="archive-title" className="section-title">

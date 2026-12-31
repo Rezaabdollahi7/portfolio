@@ -68,7 +68,9 @@ const projectReadme = (p) =>
     `# ${p.title}`,
     p.tagline,
     "",
-    `${p.kind} · ${p.year} · ${p.status}${p.rtl ? " · Persian, RTL" : ""}`,
+    `${p.kind} · ${p.timeline ?? p.year} · ${p.status}${p.rtl ? " · Persian, RTL" : ""}`,
+    ...(p.role ? [`Role: ${p.role}`] : []),
+    ...(p.outcome ? [`Outcome: ${p.outcome}`] : []),
     "",
     ...p.description.flatMap((d) => [d, ""]),
     "## Highlights",
@@ -76,9 +78,9 @@ const projectReadme = (p) =>
     "",
     "## Stack",
     p.stack.join(", "),
-    "",
-    "## Links",
-    ...p.links.map((l) => `${l.label}: ${l.href}`),
+    ...(p.links.length
+      ? ["", "## Links", ...p.links.map((l) => `${l.label}: ${l.href}`)]
+      : []),
     ...(p.privateSource ? ["Source: private repository"] : []),
     "",
     `Tip: run \`open .\` here to read the full case study.`,
