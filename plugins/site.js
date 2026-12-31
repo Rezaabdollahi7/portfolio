@@ -42,9 +42,10 @@ export default function site({ postsDir = "blog/posts" } = {}) {
     const site = { profile: data.profile, socials: data.socials };
     const blog = blogFiles(list, site);
     const pages = sitePages(data, list);
+    const today = new Date().toISOString().slice(0, 10);
     const home = [
-      { path: "/", alternates: { en: "/", fa: "/fa/" }, priority: 1, images: [data.profile.photo] },
-      { path: "/fa/", alternates: { en: "/", fa: "/fa/" }, priority: 1, images: [data.profile.photo] },
+      { path: "/", alternates: { en: "/", fa: "/fa/" }, lastmod: today, priority: 1, images: [data.profile.photo] },
+      { path: "/fa/", alternates: { en: "/", fa: "/fa/" }, lastmod: today, priority: 1, images: [data.profile.photo] },
     ];
     return {
       ...blog.files,
@@ -101,7 +102,13 @@ export default function site({ postsDir = "blog/posts" } = {}) {
 
       server.middlewares.use(async (req, res, next) => {
         const path = (req.url ?? "").split("?")[0];
-        if (!/^(\/fa)?\/(blog|about|projects)(\/|$)|^\/sitemap\.xml$/.test(path)) return next();
+        const removed = /^(\/fa)?\/projects\/(siemanage|dashstack|siemenspart|maliko)\/?$/.exec(path);
+        if (removed) {
+          res.statusCode = 301;
+          res.setHeader("Location", `${removed[1] ?? ""}/projects/`);
+          return res.end();
+        }
+        if (!/^(\/fa)?\/(blog|about|projects|contact)(\/|$)|^\/sitemap\.xml$/.test(path)) return next();
         let files;
         try {
           files = await build();

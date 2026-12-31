@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import WindowHeader from "../components/window/WindowHeader";
 import { useWindowContext } from "../components/window/WindowContext";
+import BidiFileName from "../components/BidiFileName";
 import useWindowStore from "#store/window";
 import { openExternal } from "../lib/actions";
 import { useBackLayer } from "../hooks/useBackLayer";
@@ -150,7 +151,9 @@ const Finder = ({ data, openCount }) => {
                 title={isMobile ? undefined : t("finder.doubleClick")}
               >
                 <img src={item.icon} alt="" aria-hidden="true" loading="lazy" />
-                <span className="finder-item-name">{item.name}</span>
+                <span className="finder-item-name">
+                  <BidiFileName name={item.name} />
+                </span>
               </button>
             </li>
           ))}

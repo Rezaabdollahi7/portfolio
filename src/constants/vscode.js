@@ -34,15 +34,16 @@ export const FILE_CONTENTS = {
     code: `const Developer = () => ({
   name: ${q(profile.name)},
   role: ${q(profile.role)},
+  subtitle: ${q(profile.subtitle)},
   location: ${q(profile.location)},
   education: ${q(profile.education)},
-  focus: ["React", "Next.js", "TypeScript", "Node.js"],
+  focus: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
   available: true,
   coffee: "required",
 });
 
-// I turn coffee into code,
-// and ideas into interfaces.
+// AI-augmented workflow; human-owned architecture,
+// code review, security, testing and deployment.
 
 export default Developer;`,
   },
@@ -59,7 +60,7 @@ ${skills.map((s) => `  ${q(s.category)}: [${s.items.map(q).join(", ")}],`).join(
     code: `interface Project {
   name: string;
   stack: string[];
-  status: "Live" | "Open source";
+  status: "Live" | "Open source" | "Launching soon";
 }
 
 export const projects: Project[] = [
@@ -78,28 +79,30 @@ ${projects
     lang: "tsx",
     code: `export const contact = {
 ${socials.map((s) => `  ${s.id}: ${q(s.href.replace("mailto:", ""))},`).join("\n")}
+  location: ${q(profile.location)},
   openTo: "freelance & full-time",
 };
 
-// Fastest reply: email or Telegram.`,
+// Replies within 1 business day.`,
   },
   "README.md": {
     lang: "md",
     code: `# Hey, I'm ${profile.name}
 
 ${profile.headline}.
+${profile.location}.
 
 ## Building
-- Dofixo: multi-tenant SaaS for repair workshops
+- Dofixo: live multi-tenant SaaS for repair workshops
+- YouTube Learner: Persian-first AI study tool
 - Finora: self-hosted household finance manager
 
 ## Stack
 - React / Next.js / TypeScript / Tailwind CSS
-- GSAP / Framer Motion / Three.js
-- Node.js / PostgreSQL / Prisma / Docker
+- Node.js / Express / NestJS / PostgreSQL / Prisma / Docker
 
 ## Get in touch
-[Email](mailto:${profile.email})`,
+[Email](mailto:${profile.email}) · [LinkedIn](https://www.linkedin.com/in/rezaabdollahi7/)`,
   },
   "package.json": {
     lang: "json",

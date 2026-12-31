@@ -12,10 +12,12 @@ import {
   Mail,
   Moon,
   Newspaper,
+  RotateCcw,
   Search,
 } from "lucide-react";
 import { apps, notes as notesEn, notesFa } from "#constants";
 import useUiStore from "#store/ui";
+import useWindowStore from "#store/window";
 import useSettingsStore from "#store/settings";
 import { useIsMobile } from "../hooks/useMediaQuery";
 import { useBackLayer } from "../hooks/useBackLayer";
@@ -146,6 +148,16 @@ const buildIndex = (locale, t) => {
       run: () => ui().toggleMissionControl(),
     },
     {
+      id: "act-reset",
+      group: t("spotlight.actions"),
+      title: t("action.resetDesktop"),
+      subtitle: t("action.resetDesktopSub"),
+      glyph: RotateCcw,
+      desktopOnly: true,
+      terms: `${bothLanguages("action.resetDesktop")} reset desktop windows default`,
+      run: () => useWindowStore.getState().resetDesktop(),
+    },
+    {
       id: "act-shortcuts",
       group: t("spotlight.actions"),
       title: t("menu.shortcuts"),
@@ -158,7 +170,7 @@ const buildIndex = (locale, t) => {
   ].map((r) => ({ ...r, terms: normalize(`${r.title} ${r.terms}`) }));
 };
 
-const SUGGESTED = ["project-dofixo", "project-finora", "app-blog", "app-notes", "app-resume", "act-message"];
+const SUGGESTED = ["project-dofixo", "project-youtube-learner", "project-finora", "app-notes", "app-resume", "act-message"];
 
 // Mounted only while open, so every open starts with a clean query.
 const SpotlightPanel = () => {

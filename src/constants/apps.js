@@ -21,7 +21,7 @@ export const apps = [
     name: "Notes",
     icon: "/images/Notes.png",
     window: "notes",
-    keywords: "about me bio now notes",
+    keywords: "about me bio now notes experience",
   },
   {
     id: "blog",
@@ -63,14 +63,14 @@ export const apps = [
     name: "Contacts",
     icon: "/images/contact.webp",
     window: "contact",
-    keywords: "contact email phone hire",
+    keywords: "contact email phone hire linkedin",
   },
   {
     id: "resume",
     name: "Resume",
     icon: "/images/pdf.png",
     window: "resume",
-    keywords: "cv resume download",
+    keywords: "cv resume download pdf",
   },
   {
     id: "settings",
@@ -136,7 +136,6 @@ export const dockLayout = [
 // iOS home screen.
 export const mobileHomeApps = [
   "safari",
-  "blog",
   "notes",
   "music",
   "photos",
@@ -144,6 +143,7 @@ export const mobileHomeApps = [
   "terminal",
   "vscode",
   "resume",
+  "blog",
   "settings",
   "github",
   "telegram",
@@ -162,6 +162,7 @@ export const menuLinks = [
 
 // Window titles shown in the menu bar when the window is focused.
 export const windowTitles = {
+  welcome: "Welcome",
   finder: "Finder",
   safari: "Safari",
   notes: "Notes",

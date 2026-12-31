@@ -1,4 +1,4 @@
-// The shell shared by every static page (About, Projects, Blog): head tags,
+// The shell shared by every static page (About, Projects, Blog, Contact): head tags,
 // structured data, header, footer and one small stylesheet. These pages are
 // plain HTML so search engines can read them without running the desktop app.
 
@@ -55,8 +55,8 @@ export const personLd = (profile, socials, lang = "en") => ({
   jobTitle: lang === "fa" ? "مهندس نرم‌افزار فول‌استک" : "Full-Stack Software Engineer",
   description:
     lang === "fa"
-      ? "مهندس نرم‌افزار فول‌استک در تهران و بنیان‌گذار استودیوی NextApps."
-      : "Full-stack software engineer in Tehran and founder of the NextApps product studio.",
+      ? "مهندس نرم‌افزار فول‌استک در تهران — توسعه محصول با کمک هوش مصنوعی و SaaS فارسی‌محور."
+      : "Full-Stack Software Engineer in Tehran, Iran — AI-augmented product development and Persian-first SaaS.",
   url: `${SITE}${base(lang)}/`,
   image: `${SITE}${profile.photo}`,
   email: `mailto:${profile.email}`,
@@ -64,12 +64,15 @@ export const personLd = (profile, socials, lang = "en") => ({
   nationality: { "@type": "Country", name: "Iran" },
   alumniOf: {
     "@type": "CollegeOrUniversity",
-    name: "Azarbaijan Shahid Madani University",
-    alternateName: ["Azerbaijan Shahid Madani University", "دانشگاه شهید مدنی آذربایجان"],
+    name: "Azerbaijan Shahid Madani University",
+    alternateName: ["Azarbaijan Shahid Madani University", "دانشگاه شهید مدنی آذربایجان"],
   },
-  worksFor: { "@type": "Organization", "@id": "https://nextapps.ir/#organization", name: "NextApps", url: "https://nextapps.ir" },
+  worksFor: { "@type": "Organization", "@id": `${SITE}/#nextapps`, name: "NextApps" },
   knowsAbout: [
-    "Full-stack web development",
+    "Full-stack software engineering",
+    "AI-augmented product development",
+    "Persian-first SaaS",
+    "Multi-tenant architecture",
     "React",
     "Next.js",
     "TypeScript",
@@ -77,7 +80,7 @@ export const personLd = (profile, socials, lang = "en") => ({
     "NestJS",
     "PostgreSQL",
     "Prisma",
-    "Multi-tenant SaaS",
+    "Row-Level Security",
     "Docker",
   ],
   sameAs: socials.filter((s) => s.href.startsWith("https://")).map((s) => s.href),
@@ -85,9 +88,9 @@ export const personLd = (profile, socials, lang = "en") => ({
 
 export const organizationLd = () => ({
   "@type": "Organization",
-  "@id": "https://nextapps.ir/#organization",
+  "@id": `${SITE}/#nextapps`,
   name: "NextApps",
-  url: "https://nextapps.ir",
+  description: "Digital product studio (launching soon).",
   founder: { "@id": PERSON_ID },
 });
 
@@ -117,15 +120,35 @@ export const jsonLd = (graph) =>
 // ── Labels ────────────────────────────────────────────────────────────────
 
 export const NAV = {
-  en: { about: "About", projects: "Projects", blog: "Blog", desktop: "Open the desktop", switch: "فارسی", rss: "RSS" },
-  fa: { about: "درباره من", projects: "پروژه‌ها", blog: "وبلاگ", desktop: "باز کردن دسکتاپ", switch: "English", rss: "RSS" },
+  en: {
+    about: "About",
+    projects: "Projects",
+    blog: "Blog",
+    resume: "Resume",
+    contact: "Contact",
+    desktop: "Open the desktop",
+    switch: "فارسی",
+    rss: "RSS",
+    skip: "Skip to content",
+  },
+  fa: {
+    about: "درباره من",
+    projects: "پروژه‌ها",
+    blog: "وبلاگ",
+    resume: "رزومه",
+    contact: "تماس",
+    desktop: "باز کردن دسکتاپ",
+    switch: "English",
+    rss: "RSS",
+    skip: "رفتن به محتوا",
+  },
 };
 
 // ── Shell ─────────────────────────────────────────────────────────────────
 
 export const STYLE = `
-:root{color-scheme:light dark;--bg:#fbfbfd;--surface:#fff;--text:#1d1d1f;--text-2:#45454b;--text-3:#6e6e76;--line:rgb(0 0 0/.09);--accent:#0a6cff;--code:#f4f4f7;--green:#137336}
-@media (prefers-color-scheme:dark){:root{--bg:#141417;--surface:#1c1c20;--text:#f2f2f5;--text-2:#c8c8cf;--text-3:#9a9aa3;--line:rgb(255 255 255/.1);--accent:#4a9bff;--code:#232328;--green:#3ccf6a}}
+:root{color-scheme:light dark;--bg:#fbfbfd;--surface:#fff;--text:#1d1d1f;--text-2:#45454b;--text-3:#595962;--line:rgb(0 0 0/.1);--accent:#0a6cff;--accent-text:#0056d6;--code:#f2f2f6;--green:#137336}
+@media (prefers-color-scheme:dark){:root{--bg:#141417;--surface:#1c1c20;--text:#f2f2f5;--text-2:#c8c8cf;--text-3:#a4a4ae;--line:rgb(255 255 255/.12);--accent:#4a9bff;--accent-text:#74b2ff;--code:#232328;--green:#3ccf6a}}
 @font-face{font-family:Dana;src:url(/fonts/dana-regular.woff2) format("woff2");font-weight:100 449;font-display:swap}
 @font-face{font-family:Dana;src:url(/fonts/dana-medium.woff2) format("woff2");font-weight:450 900;font-display:swap}
 @font-face{font-family:Rokh;src:url(/fonts/rokh-bold.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -133,11 +156,15 @@ export const STYLE = `
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Dana,sans-serif}
 [lang=fa] body,body [lang=fa]{font-family:Dana,Tahoma,system-ui,sans-serif;line-height:1.9}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--accent-text);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 img{max-width:100%;height:auto}
+.skip{position:absolute;inset-block-start:-100px;inset-inline-start:16px;z-index:10;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600}
+.skip:focus{inset-block-start:12px}
 .bar{max-width:960px;margin:0 auto;padding:20px 24px 0;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;font-size:15px}
-.bar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .bar nav a{color:var(--text-2)}.bar nav a[aria-current]{color:var(--text);font-weight:600}
+.bar nav a.nav-subtle{color:var(--text-3);font-size:14px;opacity:0.88}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--text)}
 .brand img{width:32px;height:32px;border-radius:50%}
 main{max-width:960px;margin:0 auto;padding:44px 24px 64px}
@@ -147,7 +174,19 @@ h1,h2,h3{line-height:1.25;letter-spacing:-.02em;text-wrap:balance;color:var(--te
 h1{font-size:clamp(32px,6vw,48px);margin:8px 0 14px}
 h2{font-size:24px;margin:48px 0 14px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--text-3);font-size:14px;margin:0}
-.lede{font-size:19px;color:var(--text-2);margin:0 0 28px;max-width:62ch}
+.lede{font-size:19px;color:var(--text-2);margin:0 0 24px;max-width:64ch}
+.subtitle{font-size:17px;color:var(--text-2);margin:4px 0 0;font-weight:500}
+.proof-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.proof-strip li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.proof-strip strong{display:block;font-size:17px;color:var(--text)}
+.proof-strip span{display:block;font-size:13px;color:var(--text-3);margin-top:2px}
+.workflow{padding:14px 18px;border-inline-start:3px solid var(--accent);background:var(--code);border-radius:8px;color:var(--text-2);font-size:15px;margin:18px 0 0}
+.exp-item{padding:18px 0;border-top:1px solid var(--line)}
+.exp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.exp-head h3{margin:0;font-size:19px}
+.exp-head .meta{font-size:14px}
+.exp-item p{margin:6px 0 8px;color:var(--text-2)}
+.exp-item ul{margin:6px 0 0;padding-inline-start:20px;color:var(--text-2)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:16px 0 0;list-style:none}
 .tags li{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--text-2)}
 .cover{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:8px 0 32px}
@@ -170,7 +209,7 @@ h2{font-size:24px;margin:48px 0 14px}
 .list h3{font-size:21px;margin:4px 0 6px}
 .list h3 a{color:var(--text)}
 .list p{margin:0;color:var(--text-2)}
-.badge{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--code);color:var(--text-2)}
+.badge{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--code);color:var(--text-2);font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;font-size:15px;font-weight:600;background:var(--code);color:var(--text)}
 .btn.primary{background:var(--accent);color:#fff}
@@ -184,11 +223,11 @@ h2{font-size:24px;margin:48px 0 14px}
 .card a:hover{text-decoration:none}
 .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:var(--code)}
 .card h3{font-size:19px;margin:12px 0 2px}
-.card a:hover h3{color:var(--accent)}
+.card a:hover h3{color:var(--accent-text)}
 .card p{margin:0;font-size:15px;color:var(--text-2)}
 .card .meta{margin-top:6px;font-size:13px}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px 24px;margin:0;padding:18px 0;border-block:1px solid var(--line)}
-.facts dt{font-size:13px;color:var(--text-3)}.facts dd{margin:0;font-weight:550}
+.facts dt{font-size:13px;color:var(--text-3)}.facts dd{margin:0;font-weight:550;font-size:15px}
 .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 26px;margin:0}
 .features dt{font-weight:650;color:var(--text)}.features dd{margin:4px 0 0;color:var(--text-2);font-size:16px}
 .bullets{padding-inline-start:22px;color:var(--text-2)}.bullets li+li{margin-top:8px}
@@ -196,14 +235,22 @@ h2{font-size:24px;margin:48px 0 14px}
 .shots figure{margin:0}.shots img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
 .shots figcaption{font-size:14px;color:var(--text-3);margin-top:6px}
 .skills{margin:0;display:grid;gap:10px}
-.skills div{display:grid;grid-template-columns:130px 1fr;gap:12px}
+.skills div{display:grid;grid-template-columns:160px 1fr;gap:12px}
 .skills dt{color:var(--text-3);font-size:15px}.skills dd{margin:0;color:var(--text-2)}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.testimonials blockquote{margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.testimonials footer{margin-top:10px;font-size:14px;color:var(--text-3)}
+.contact-card{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:20px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:0}
+.contact-grid dt{font-size:13px;color:var(--text-3)}
+.contact-grid dd{margin:2px 0 0;font-weight:550;word-break:break-word}
 .next{display:block;margin-top:52px;padding-top:24px;border-top:1px solid var(--line);color:var(--text)}
 .next span{display:block;font-size:14px;color:var(--text-3)}
 .next strong{font-size:26px}
 .foot{max-width:960px;margin:0 auto;padding:28px 24px 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:var(--text-3)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 @media (max-width:560px){.skills div{grid-template-columns:1fr;gap:0}.hero img{width:96px;height:96px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 `;
 
 export const page = ({ lang, title, description, path, alternates = {}, image, type = "website", head = "", body }) => {
@@ -248,24 +295,30 @@ export const page = ({ lang, title, description, path, alternates = {}, image, t
     <style>${STYLE.trim()}</style>
   </head>
   <body>
+    <a class="skip" href="#main-content">${NAV[lang].skip}</a>
 ${body}
   </body>
 </html>
 `;
 };
 
-// active: "about" | "projects" | "blog"; otherHref: this page in the other language.
-export const siteHeader = (lang, { active, otherHref, appHash = "" } = {}) => {
+// active: "about" | "projects" | "blog" | "contact"; otherHref: this page in the other language.
+// Nav order per spec: About · Projects · Blog · Resume · Contact.
+// Blog is visually de-emphasised while it has fewer than 3 published posts.
+export const siteHeader = (lang, { active, otherHref, appHash = "", subtleBlog = true } = {}) => {
   const t = NAV[lang];
-  const link = (id, href) =>
-    `<a href="${href}"${active === id ? ' aria-current="page"' : ""}>${t[id]}</a>`;
+  const link = (id, href, extraClass = "") =>
+    `<a href="${href}"${extraClass ? ` class="${extraClass}"` : ""}${active === id ? ' aria-current="page"' : ""}>${t[id]}</a>`;
+  const resumeHref = lang === "fa" ? "/files/reza-abdollahi-resume-fa.pdf" : "/files/reza-abdollahi-resume.pdf";
   const ol = other(lang);
   return `    <header class="bar">
       <a class="brand" href="${base(lang)}/${appHash}"><img src="/images/profile/reza-128.webp" alt="" width="32" height="32">${AUTHOR[lang]}</a>
       <nav aria-label="${lang === "fa" ? "منوی اصلی" : "Main"}">
         ${link("about", `${base(lang)}/about/`)}
         ${link("projects", `${base(lang)}/projects/`)}
-        ${link("blog", `${base(lang)}/blog/`)}
+        ${link("blog", `${base(lang)}/blog/`, subtleBlog && active !== "blog" ? "nav-subtle" : "")}
+        <a href="${resumeHref}">${t.resume}</a>
+        ${link("contact", `${base(lang)}/contact/`)}
         ${otherHref ? `<a href="${otherHref}" lang="${ol}" hreflang="${ol}">${t.switch}</a>` : ""}
       </nav>
     </header>`;

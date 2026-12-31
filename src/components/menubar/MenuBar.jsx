@@ -3,6 +3,7 @@ import { Search, SlidersHorizontal, Wifi } from "lucide-react";
 import AppleLogo from "./AppleLogo";
 import ControlCenter from "./ControlCenter";
 import { menuLinks } from "#constants";
+import { posts as blogPosts } from "virtual:blog";
 import useWindowStore, { selectFocusedKey } from "#store/window";
 import useUiStore from "#store/ui";
 import { useNow } from "../../hooks/useNow";
@@ -24,10 +25,12 @@ const AppleMenu = () => {
   const toggleDark = useToggleDark();
   const isDark = useIsDark();
   const closeAll = useWindowStore((s) => s.closeAll);
+  const resetDesktop = useWindowStore((s) => s.resetDesktop);
   const t = useT();
   const ui = useUiStore.getState;
 
   const items = [
+    { id: "welcome", label: t("menu.welcome"), run: () => openWindow("welcome") },
     { id: "about", label: t("menu.aboutReza"), run: () => openApp("notes") },
     { id: "projects", label: t("menu.projects"), run: () => openApp("safari") },
     { id: "resume", label: t("menu.resume"), run: () => openApp("resume") },
@@ -38,6 +41,7 @@ const AppleMenu = () => {
     { id: "mc", label: t("menu.missionControl"), hint: "F3", run: () => ui().toggleMissionControl() },
     { id: "kb", label: t("menu.shortcuts"), hint: "?", run: () => ui().openShortcuts() },
     "-",
+    { id: "reset", label: t("menu.resetDesktop"), run: resetDesktop },
     { id: "closeAll", label: t("menu.closeAll"), run: closeAll },
   ];
 
@@ -106,7 +110,7 @@ const MenuBar = () => {
           <button
             key={link.id}
             type="button"
-            className="menubar-item"
+            className={`menubar-item${link.id === "blog" && blogPosts.length < 3 ? " is-subtle" : ""}`}
             onPointerEnter={() => prefetchWindow(link.window)}
             onClick={() => openWindow(link.window)}
           >

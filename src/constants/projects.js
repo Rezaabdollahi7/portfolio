@@ -1,13 +1,18 @@
-// Projects, curated from github.com/Rezaabdollahi7.
-// Featured = what I'd show first. Archive = older work that still runs.
-// An old university experiment (DFA minimisation) lives in the Trash.
+// Active portfolio projects.
+// SieManage, DashStack, Siemenspart (case study) and Maliko were removed from
+// the portfolio; their old URLs redirect to /projects/. Siemenspart remains
+// solely as an employer in Experience (see profile.js).
+//
+// `lastChecked` records the latest automated link verification date (YYYY-MM-DD).
+// Unconfirmed roles, timelines or metrics are kept `null` until Reza confirms them.
 
 const GH = "https://github.com/Rezaabdollahi7";
+
+export const removedProjectSlugs = ["siemanage", "dashstack", "siemenspart", "maliko"];
 
 export const projectCategories = [
   { id: "all", label: "All" },
   { id: "product", label: "Products" },
-  { id: "client", label: "Client work" },
   { id: "open-source", label: "Open source" },
 ];
 
@@ -19,8 +24,13 @@ export const projects = [
     tagline: "Multi-tenant SaaS for repair workshops",
     kind: "SaaS product",
     category: "product",
+    role: "Solo engineer (end to end)",
+    // [REZA TO CONFIRM: exact start month/year – Present]
     year: "2026",
+    timeline: "2026",
     status: "Live",
+    outcome: "Live SaaS product in production; double-isolated multi-tenant architecture",
+    lastChecked: "2026-12-31",
     accent: "#2f5bea",
     rtl: true,
     privateSource: true,
@@ -28,7 +38,7 @@ export const projects = [
     summary:
       "A hosted platform for small phone, laptop and appliance repair shops. Each workshop signs up, gets an isolated workspace and runs everything from device intake to invoicing, inventory and profit reports.",
     description: [
-      "Dofixo is a multi-tenant SaaS for small repair workshops. A shop signs up with its mobile number, gets its own isolated workspace with a 30-day free trial, and runs its whole operation in one place: devices brought in for repair, customers, staff, a multi-warehouse inventory, three kinds of invoices and financial reports. It is live at app.dofixo.ir and used by real workshops.",
+      "Dofixo is a multi-tenant SaaS for small repair workshops. A shop signs up with its mobile number, gets its own isolated workspace with a 30-day free trial, and runs its whole operation in one place: devices brought in for repair, customers, staff, a multi-warehouse inventory, three kinds of invoices and financial reports. The marketing site is live at dofixo.ir, and the web app runs at app.dofixo.ir (may be region-restricted outside Iran).",
       "The interface is Persian throughout: right-to-left, Jalali dates, Persian numerals, and amounts in Toman or Rial as each shop prefers, with light and dark themes and a layout that works from a phone at the counter to a desktop in the back office.",
       "It started as a single-tenant app on SQLite and a local network. I rebuilt the infrastructure under the existing features rather than rewriting them: PostgreSQL with row-level security, SMS-verified sign-up, subscriptions through a payment gateway, private object storage, encrypted nightly backups and a production deployment on a VPS behind Caddy. The marketing site and the help academy at dofixo.ir are a separate Astro project.",
       "The source is private because it is a commercial product; the screenshots below cover every main screen.",
@@ -65,8 +75,13 @@ export const projects = [
       "Astro",
     ],
     links: [
-      { label: "Open the app", href: "https://app.dofixo.ir", kind: "live" },
       { label: "dofixo.ir", href: "https://dofixo.ir", kind: "site" },
+      {
+        label: "Open web app (may be region-restricted outside Iran)",
+        href: "https://app.dofixo.ir",
+        kind: "live",
+        regionRestricted: true,
+      },
     ],
     screenshots: [
       "/images/projects/Dofixo/01-hero-laptop-phone.webp",
@@ -130,8 +145,13 @@ export const projects = [
     tagline: "Learn from English YouTube videos, in Persian",
     kind: "AI learning tool",
     category: "open-source",
+    role: "Solo engineer",
+    // [REZA TO CONFIRM: exact month/year range]
     year: "2026",
+    timeline: "2026",
     status: "Open source",
+    outcome: "Open-source single-user study tool with Postgres job queue and Zod-validated AI output",
+    lastChecked: "2026-12-31",
     accent: "#1677ff",
     rtl: true,
     thumbnail: "/images/projects/YoutubeLearner/workspace.webp",
@@ -168,6 +188,7 @@ export const projects = [
       "Zod",
       "Radix UI",
       "Tailwind CSS 4",
+      "Vitest",
       "Playwright",
     ],
     links: [{ label: "Source", href: `${GH}/Youtube-Learner`, kind: "source" }],
@@ -207,8 +228,13 @@ export const projects = [
     tagline: "Self-hosted household finance manager",
     kind: "Open-source product",
     category: "open-source",
+    role: "Solo engineer",
+    // [REZA TO CONFIRM: exact month/year range]
     year: "2026",
+    timeline: "2026",
     status: "Open source",
+    outcome: "Open-source, self-hosted finance app launched via a single docker compose up",
+    lastChecked: "2026-12-31",
     accent: "#1f4fff",
     rtl: true,
     thumbnail: "/images/projects/Finora/dashboard-light.webp",
@@ -256,8 +282,13 @@ export const projects = [
     tagline: "Multi-tenant security findings tracker",
     kind: "Full-stack app",
     category: "open-source",
+    role: "Solo engineer",
+    // [REZA TO CONFIRM: exact month/year range]
     year: "2026",
+    timeline: "2026",
     status: "Open source",
+    outcome: "Open-source NestJS + Next.js monorepo with API-enforced multi-tenancy, RBAC and CI",
+    lastChecked: "2026-12-31",
     accent: "#1d1d1f",
     rtl: true,
     thumbnail: "/images/projects/Assessment/dashboard-fa-light-desktop.webp",
@@ -305,17 +336,22 @@ export const projects = [
     title: "NextApps",
     tagline: "The digital product studio I founded",
     kind: "Founder · Studio website",
-    category: "client",
+    category: "product",
+    role: "Founder & engineer",
+    // [REZA TO CONFIRM: exact start month/year; site launch planned 2027-01-08]
     year: "2026",
-    status: "Live",
+    timeline: "2026 – Present",
+    status: "Launching soon",
+    outcome: "Studio site built; server provisioning and launch scheduled for Jan 2027",
+    lastChecked: null,
     accent: "#f5a300",
     rtl: true,
     thumbnail: "/images/projects/NextApps/home.webp",
     summary:
-      "NextApps is the small product studio I founded. We build websites, online stores, web apps and SaaS products; Dofixo and Finora are part of our work.",
+      "NextApps is the small product studio I founded. We build websites, online stores, web apps and SaaS products; Dofixo and Finora are part of our work. The studio website is currently launching soon.",
     description: [
       "I founded NextApps, a small digital product studio that builds websites, online stores, web applications and SaaS. Its site presents our services, case studies, pricing and blog, in Persian and right-to-left.",
-      "The case studies section features products like Dofixo and Finora, each with its own write-up.",
+      "The case studies section features products like Dofixo and Finora, each with its own write-up. The public website is currently offline while server setup completes (planned launch: January 8, 2027).",
     ],
     highlights: [
       "Case studies, services, pricing and blog sections, all in Persian and RTL.",
@@ -323,7 +359,8 @@ export const projects = [
       "Editorial grid background, oversized display type and a single warm accent.",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    links: [{ label: "nextapps.ir", href: "https://nextapps.ir", kind: "live" }],
+    // Live link intentionally withheld until nextapps.ir is online (planned 2027-01-08).
+    links: [],
     privateSource: true,
     screenshots: [
       "/images/projects/NextApps/home.webp",
@@ -334,264 +371,25 @@ export const projects = [
     ],
   },
   {
-    id: "siemanage",
-    slug: "siemanage",
-    title: "SieManage",
-    tagline: "Real-time task management for teams",
-    kind: "Full-stack app",
-    category: "product",
-    year: "2025",
-    status: "Live",
-    accent: "#3b82f6",
-    privateSource: true,
-    thumbnail: "/images/projects/SieManage/dashboard.webp",
-    summary:
-      "A task management system where managers assign and track work and employees see their day at a glance, with real-time notifications and a bilingual Persian/English interface.",
-    description: [
-      "SieManage helps a team's manager hand out work, follow it to the end and see who is overloaded, while each employee gets a clear list of what is due today. It runs in production at siemanage.com.",
-      "Managers create tasks with a priority, a scheduled date and a deadline (and, for repair work, the device model, serial number and reported issue), assign them to an employee and follow them through open, in progress, completed or cancelled. Employees start and finish their own tasks, which records the actual start and end times, and write a work report when they are done.",
-      "The interface switches between Persian (right-to-left, Jalali dates) and English (left-to-right, Gregorian) without a reload. I built both ends: a React SPA and a Node.js/Express API on PostgreSQL, with Socket.io for live updates, deployed with Docker Compose behind Nginx with Let's Encrypt.",
-      "The source is private; the screenshots below show the manager's and the employee's views on desktop and phone.",
-    ],
-    features: [
-      { title: "Dashboard", text: "Totals, today's and overdue tasks, a status breakdown, active tasks by priority, tasks created per day, a three-month timeline and per-employee performance." },
-      { title: "Tasks", text: "Search by title, description, device or serial number; filter by status, priority, employee and date; quick filters for today, this week and this month." },
-      { title: "Calendar", text: "Every task on a month calendar in Jalali or Gregorian, colour-coded by priority, with filters and quick task creation from a day." },
-      { title: "Live notifications", text: "New assignments, status changes, approaching deadlines and overdue tasks arrive over WebSockets, with an unread badge." },
-      { title: "Daily reports", text: "Employees write a report for each day; managers filter them by person and date range." },
-      { title: "Users", text: "Managers add, edit and deactivate users and see each person's tasks and history." },
-    ],
-    highlights: [
-      "JWT authentication with bcrypt-hashed passwords and two roles, Manager and Employee, enforced on every API route; employees only see and change their own tasks.",
-      "Socket.io connections are authenticated with the same JWT, and each user joins a private room, so a notification is only ever pushed to its recipient.",
-      "node-cron jobs check deadlines on a schedule and raise approaching and overdue alerts without anyone having to open the app.",
-      "Database constraints keep the data honest: a deadline can't fall before the task date, an end time can't precede its start, and indexes match the list filters.",
-      "Full i18n with i18next: every string, date and number follows the chosen language, and the layout mirrors for RTL.",
-      "Production on a VPS: Docker Compose for the API, the frontend (served by Nginx) and PostgreSQL, with Arvan Cloud DNS/CDN and Let's Encrypt certificates.",
-    ],
-    stack: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Socket.io",
-      "Tailwind CSS",
-      "i18next",
-      "Recharts",
-      "Docker",
-      "Nginx",
-    ],
-    links: [{ label: "siemanage.com", href: "https://siemanage.com", kind: "live" }],
-    screenshots: [
-      "/images/projects/SieManage/dashboard.webp",
-      "/images/projects/SieManage/tasks.webp",
-      "/images/projects/SieManage/create_task.webp",
-      "/images/projects/SieManage/calendar.webp",
-      "/images/projects/SieManage/calendar_task.webp",
-      "/images/projects/SieManage/notifications.webp",
-      "/images/projects/SieManage/daily_reports.webp",
-      "/images/projects/SieManage/employee_tasks.webp",
-      "/images/projects/SieManage/users.webp",
-      "/images/projects/SieManage/create_user.webp",
-      "/images/projects/SieManage/login.webp",
-      "/images/projects/SieManage/mobile_dashboard.webp",
-      "/images/projects/SieManage/mobile_tasks.webp",
-    ],
-    captions: [
-      "Manager dashboard",
-      "Tasks with search and filters",
-      "Creating a task",
-      "Calendar",
-      "A task opened from the calendar",
-      "Notifications",
-      "Daily work reports",
-      "An employee's task list",
-      "Users",
-      "Adding a user",
-      "Sign in",
-      "Dashboard on a phone",
-      "Tasks on a phone",
-    ],
-  },
-  {
-    id: "siemenspart",
-    slug: "siemenspart",
-    title: "Siemenspart",
-    tagline: "Catalogue site for industrial CNC parts",
-    kind: "Client website",
-    category: "client",
-    year: "2026",
-    status: "Live",
-    accent: "#009999",
-    rtl: true,
-    privateSource: true,
-    thumbnail: "/images/projects/Siemenspart/home.webp",
-    summary:
-      "Website for a team that repairs and supplies genuine Siemens, Heidenhain and other industrial CNC parts, with a searchable catalogue of almost 400 products and technical articles.",
-    description: [
-      "Siemenspart is an engineering team that repairs industrial CNC equipment, drives, servo motors, encoders, HMIs and linear scales, and supplies genuine parts for Siemens, Heidenhain, Indramat, Mitsubishi and Fanuc machines. Their customers are maintenance engineers looking for one exact model code, so the site is built around finding a part quickly.",
-      "The catalogue holds 393 products across ten categories. Each has its own page with the model code, brand, category, stock status, a description and related products, plus a call-to-action to ask for a price. A technical articles section covers repair guides and alarm codes for the machines they service.",
-      "It's a static Astro site, so the 400 product and article pages are generated at build time and load as plain HTML; React is used only for the two interactive islands, the catalogue explorer and the header search. The source is private as client work.",
-    ],
-    features: [
-      { title: "Catalogue explorer", text: "Filter by brand and category (with sub-categories), search as you type, and page through results without a page load." },
-      { title: "Search from anywhere", text: "A search box in the header suggests matching parts by model code or name before you reach the catalogue." },
-      { title: "Product pages", text: "Model code, brand, category, stock status and description, with related parts and a direct way to request a quote." },
-      { title: "Technical articles", text: "Repair guides and alarm-code references, each on its own page with reading time and related reading." },
-    ],
-    highlights: [
-      "Fuzzy search with Fuse.js tolerates typos and partial model codes like 6SN1118, and it runs in the browser with no search server.",
-      "Products live in a typed Astro content collection; a small script cleaned and normalised the client's original export (brand names, categories, images) into it.",
-      "All 400 pages are generated at build time with a sitemap, so every product is indexable and pages ship almost no JavaScript.",
-      "Persian typography with Vazirmatn, a full RTL layout and a responsive design that works on a technician's phone on the shop floor.",
-    ],
-    stack: ["Astro", "React", "TypeScript", "Tailwind CSS 4", "Fuse.js"],
-    links: [
-      {
-        label: "Visit site",
-        href: "https://siemenspart-landing.vercel.app",
-        kind: "live",
-      },
-    ],
-    screenshots: [
-      "/images/projects/Siemenspart/home.webp",
-      "/images/projects/Siemenspart/section.webp",
-      "/images/projects/Siemenspart/home-3.webp",
-      "/images/projects/Siemenspart/products.webp",
-      "/images/projects/Siemenspart/search.webp",
-      "/images/projects/Siemenspart/product.webp",
-      "/images/projects/Siemenspart/articles.webp",
-      "/images/projects/Siemenspart/article.webp",
-      "/images/projects/Siemenspart/about.webp",
-      "/images/projects/Siemenspart/contact.webp",
-      "/images/projects/Siemenspart/mobile.webp",
-      "/images/projects/Siemenspart/mobile-products.webp",
-    ],
-    captions: [
-      "Home",
-      "Brands and equipment they service",
-      "Services",
-      "Product catalogue with filters",
-      "Search suggestions by model code",
-      "A product page",
-      "Technical articles",
-      "An article",
-      "About",
-      "Contact",
-      "Home on a phone",
-      "Catalogue on a phone",
-    ],
-  },
-  {
-    id: "dashstack",
-    slug: "dashstack",
-    title: "DashStack",
-    tagline: "Open-source admin dashboard template",
-    kind: "Open-source template",
-    category: "open-source",
-    year: "2025",
-    status: "Open source",
-    accent: "#4880ff",
-    thumbnail: "/images/projects/Dashstack/dashboard.webp",
-    summary:
-      "A feature-rich admin dashboard built with React, Material UI and Tailwind CSS v4: charts, calendar, data grids, e-commerce and user pages.",
-    description: [
-      "DashStack is an admin dashboard template with the pieces most panels need: analytics, a full calendar, data tables, product and order management, user profiles and pricing pages.",
-      "It pairs Material UI components with Tailwind CSS v4 styling and supports light and dark themes.",
-    ],
-    highlights: [
-      "Interactive charts with ApexCharts and KPI cards.",
-      "Calendar with recurring events (RRule) and month, week and day views.",
-      "MUI Data Grid tables with sorting, filtering, pagination and inline editing.",
-      "React Router v7 with nested and protected routes.",
-    ],
-    stack: [
-      "React",
-      "Material UI",
-      "Tailwind CSS 4",
-      "ApexCharts",
-      "React Big Calendar",
-      "React Router",
-    ],
-    links: [
-      {
-        label: "Live demo",
-        href: "https://dash-stack-murex.vercel.app",
-        kind: "live",
-      },
-      { label: "Source", href: `${GH}/DashStack`, kind: "source" },
-    ],
-    screenshots: [
-      "/images/projects/Dashstack/dashboard.webp",
-      "/images/projects/Dashstack/dashboard_2.webp",
-      "/images/projects/Dashstack/products.webp",
-      "/images/projects/Dashstack/products_details.webp",
-      "/images/projects/Dashstack/calendar.webp",
-      "/images/projects/Dashstack/users.webp",
-      "/images/projects/Dashstack/user_details.webp",
-      "/images/projects/Dashstack/contacts.webp",
-      "/images/projects/Dashstack/blogs.webp",
-      "/images/projects/Dashstack/pricing.webp",
-    ],
-  },
-  {
-    id: "maliko",
-    slug: "maliko",
-    title: "Maliko",
-    tagline: "Landing page for an SMS-powered finance app",
-    kind: "Landing page",
-    category: "product",
-    year: "2025",
-    status: "Live",
-    accent: "#10b981",
-    rtl: true,
-    thumbnail: "/images/projects/Maliko/landing.webp",
-    summary:
-      "Landing page for Maliko, a personal finance app that tracks spending by reading bank SMS messages, so there's nothing to enter by hand.",
-    description: [
-      "Maliko is a personal finance idea built around one promise: no manual entry. It reads the bank SMS messages you already get and turns them into a picture of your spending.",
-      "The landing page tells that story with motion: a cinematic parallax sequence, zoom-on-scroll sections and Lottie illustrations, followed by features, testimonials, FAQ and articles.",
-    ],
-    highlights: [
-      "Cinematic parallax story and zoom-on-scroll sections with GSAP and Framer Motion.",
-      "Lottie illustrations, testimonials, FAQ and an articles page.",
-      "Download call-to-action for the Café Bazaar and Myket app stores.",
-      "Persian, RTL, built with Next.js and Tailwind CSS 4.",
-    ],
-    stack: ["Next.js", "GSAP", "Framer Motion", "Lottie", "Tailwind CSS"],
-    links: [
-      {
-        label: "Visit site",
-        href: "https://maliko-landing.vercel.app",
-        kind: "live",
-      },
-      { label: "Source", href: `${GH}/maliko-landing`, kind: "source" },
-    ],
-    screenshots: [
-      "/images/projects/Maliko/landing.webp",
-      "/images/projects/Maliko/features.webp",
-      "/images/projects/Maliko/story.webp",
-      "/images/projects/Maliko/landing-mobile.webp",
-      "/images/projects/Maliko/mobile.webp",
-    ],
-  },
-  {
     id: "portfolio",
     slug: "macos-portfolio",
     title: "macOS Portfolio",
     tagline: "This site: a desktop you can explore",
     kind: "Personal site",
     category: "open-source",
+    role: "Solo engineer",
     year: "2026",
+    timeline: "Jan 2026 – Dec 2026",
     status: "Live",
+    outcome: "Bilingual EN/FA desktop OS portfolio with static SEO pages and RSS feeds",
+    lastChecked: "2026-12-31",
     accent: "#0a84ff",
     thumbnail: "/images/projects/Portfolio/desktop.webp",
     summary:
       "The site you're on. A macOS desktop on large screens and an iOS home screen on phones, with real apps that each show a different side of my work.",
     description: [
       "Instead of a scrolling page, this portfolio is an operating system. On desktop you get a menu bar, a dock and draggable windows; on a phone the same apps open from an iOS-style home screen.",
-      "Every window is a real React component. A small window manager handles focus order, minimise, zoom and close, and heavier apps load only when you open them.",
+      "Every window is a real React component. A small window manager handles focus order, minimise, zoom and close, and heavier apps load only when you open them. Static HTML pages (/about/, /projects/, /contact/, /blog/) are generated at build time from the same source data so search engines can index everything cleanly.",
     ],
     highlights: [
       "Window manager with drag, resize, edge tiling, Mission Control, minimise, zoom and keyboard shortcuts.",
@@ -610,6 +408,18 @@ export const projects = [
       "/images/projects/Portfolio/notes.webp",
       "/images/projects/Portfolio/mobile.webp",
     ],
+  },
+];
+
+// Work shipped in employment (linked to Experience; no unverified screenshots yet).
+export const employmentHighlights = [
+  {
+    id: "farmsens",
+    title: "FarmSens",
+    role: "Software Developer",
+    href: "https://farm-sens.com",
+    description:
+      "Smart-agriculture and irrigation web application developed end to end: soil-sensor monitoring, irrigation and fertigation management, alerts, task calendar and historical trends.",
   },
 ];
 

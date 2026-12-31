@@ -105,8 +105,9 @@ const Welcome = () => {
         {split ? renderText(title, "", 400) : <span aria-hidden="true">{title}</span>}
       </h1>
       <p className="welcome-role">
-        {profile.role} · {profile.location}
+        {profile.role} · {profile.city}
       </p>
+      <p className="welcome-subtitle-line">{profile.subtitle}</p>
     </section>
   );
 };

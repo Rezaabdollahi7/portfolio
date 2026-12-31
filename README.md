@@ -75,11 +75,8 @@ activity** (the contribution graph and my latest commits).
 | [YouTube Learner](https://github.com/Rezaabdollahi7/Youtube-Learner) | Learn from English YouTube videos in Persian: summary, chapters, vocabulary, transcript and a chat tutor. Next.js 16, PostgreSQL, Prisma |
 | [Finora](https://github.com/Rezaabdollahi7/Finora) | Self-hosted, Persian-first household finance manager: Next.js, Prisma, PostgreSQL, Three.js |
 | [Secure Assessment Dashboard](https://github.com/Rezaabdollahi7/Multi-Tenant-Assessment) | Multi-tenant, role-based security findings tracker: NestJS, PostgreSQL, Redis, Next.js 16 |
-| [NextApps](https://nextapps.ir) | The digital product studio I founded: Next.js, TypeScript |
-| [SieManage](https://siemanage.com) | Real-time task management for teams: React, Express, PostgreSQL, Socket.io |
-| [Siemenspart](https://siemenspart-landing.vercel.app) | Catalogue site for industrial CNC parts: Astro, React, Fuse.js |
-| [DashStack](https://github.com/Rezaabdollahi7/DashStack) | Open-source admin dashboard template: React, Material UI, Tailwind CSS 4 |
-| [Maliko](https://github.com/Rezaabdollahi7/maliko-landing) | Landing page for an SMS-powered finance app: Next.js, GSAP, Lottie |
+| NextApps | Digital product studio I founded (launching soon): Next.js, TypeScript |
+| [macOS Portfolio](https://srezadev.ir) | Interactive desktop portfolio with bilingual EN/FA support and static SEO pages |
 
 ## How it works
 

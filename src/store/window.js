@@ -1,8 +1,11 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { WINDOW_KEYS } from "#constants/apps.js";
+import { safeStorage } from "../lib/storage";
 
 const BASE_Z = 100;
+export const MAX_VISIBLE_WINDOWS = 3;
+export const WELCOME_SEEN_KEY = "portfolio:welcome-seen";
 
 const createWindow = () => ({
   isOpen: false,
@@ -20,6 +23,16 @@ const bringToFront = (state, key) => {
   state.order.push(key);
 };
 
+// Keep the desktop uncluttered: minimize oldest visible windows beyond the cap.
+const enforceWindowCap = (state) => {
+  const visible = state.order.filter((k) => state.windows[k].isOpen && !state.windows[k].isMinimized);
+  const excess = visible.length - MAX_VISIBLE_WINDOWS;
+  if (excess <= 0) return;
+  for (let i = 0; i < excess; i++) {
+    state.windows[visible[i]].isMinimized = true;
+  }
+};
+
 const useWindowStore = create(
   immer((set) => ({
     windows: Object.fromEntries(WINDOW_KEYS.map((key) => [key, createWindow()])),
@@ -27,6 +40,8 @@ const useWindowStore = create(
     order: [],
     // Windows hidden by "Show Desktop", restored by the next toggle.
     desktopHidden: [],
+    // Bumped by "Reset desktop" so dragged desktop icons snap back to default slots.
+    desktopResetCount: 0,
 
     openWindow: (key, data) =>
       set((state) => {
@@ -37,12 +52,14 @@ const useWindowStore = create(
         win.openCount += 1;
         if (data !== undefined) win.data = data;
         bringToFront(state, key);
+        if (key !== "welcome") enforceWindowCap(state);
       }),
 
     closeWindow: (key) =>
       set((state) => {
         const win = state.windows[key];
         if (!win) return;
+        if (key === "welcome") safeStorage.setItem(WELCOME_SEEN_KEY, "1");
         Object.assign(win, createWindow(), { openCount: win.openCount });
         state.order = state.order.filter((k) => k !== key);
       }),
@@ -54,6 +71,7 @@ const useWindowStore = create(
         if (state.order[state.order.length - 1] === key && !win.isMinimized) return;
         win.isMinimized = false;
         bringToFront(state, key);
+        enforceWindowCap(state);
       }),
 
     minimizeWindow: (key) =>
@@ -97,7 +115,8 @@ const useWindowStore = create(
           visible.forEach((k) => (state.windows[k].isMinimized = true));
           state.desktopHidden = visible;
         } else {
-          state.desktopHidden.forEach((k) => {
+          const toRestore = state.desktopHidden.slice(-MAX_VISIBLE_WINDOWS);
+          toRestore.forEach((k) => {
             if (state.windows[k].isOpen) state.windows[k].isMinimized = false;
           });
           state.desktopHidden = [];
@@ -113,6 +132,22 @@ const useWindowStore = create(
         }
         state.order = [];
         state.desktopHidden = [];
+      }),
+
+    resetDesktop: () =>
+      set((state) => {
+        safeStorage.removeItem(WELCOME_SEEN_KEY);
+        for (const key of WINDOW_KEYS) {
+          Object.assign(state.windows[key], createWindow(), {
+            openCount: state.windows[key].openCount,
+          });
+        }
+        state.order = [];
+        state.desktopHidden = [];
+        state.desktopResetCount += 1;
+        state.windows.welcome.isOpen = true;
+        state.windows.welcome.openCount += 1;
+        bringToFront(state, "welcome");
       }),
   })),
 );

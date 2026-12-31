@@ -1,11 +1,11 @@
-import { Copy, Github, Mail, MessageCircle, Phone, Send } from "lucide-react";
+import { Copy, Github, Linkedin, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import WindowHeader from "../components/window/WindowHeader";
 import { useNow } from "../hooks/useNow";
 import { copyEmail, openWindow } from "../lib/actions";
 import { useContent } from "../i18n/content";
 import { formatDate, useLocale, useT } from "../i18n";
 
-const ICONS = { github: Github, telegram: Send, email: Mail };
+const ICONS = { github: Github, linkedin: Linkedin, telegram: Send, email: Mail };
 
 const Contact = () => {
   const now = useNow();
@@ -34,9 +34,8 @@ const Contact = () => {
             decoding="async"
           />
           <h1 className="contact-name">{profile.name}</h1>
-          <p className="contact-role">
-            {profile.role} · {profile.location}
-          </p>
+          <p className="contact-role">{profile.role}</p>
+          <p className="contact-location">{profile.location}</p>
           <p className="contact-time tabular-nums">{t("contact.localTime", { time })}</p>
           <p className="availability">
             <span className="availability-dot" aria-hidden="true" />
