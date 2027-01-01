@@ -1,0 +1,4 @@
+# Build scripts and vendored tooling should not skew the repo language stats
+scripts/** linguist-vendored
+.claude/** linguist-vendored
+*.py linguist-vendored
